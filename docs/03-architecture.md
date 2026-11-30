@@ -151,6 +151,20 @@ Signed-out visitors get only `shared_clip(token)`, plus read access to a file wh
 - **Clip length:** add a requirement. A clip up to 60 seconds uploads; a longer one is refused with a clear message.
 - **FR8, shared clip:** works locally only this semester, because there's no hosting.
 
+## 12. Changes since CP-M3
+
+What the build does differently from this plan, each with a decision record saying why:
+
+| Planned here | Built | Record |
+|---|---|---|
+| Share page, `shared_clip(token)`, `clips.share_token` (§5, §6, FR8) | Not built. Every screen needs sign-in. | [0003](decisions/0003-no-share-links.md) |
+| 60-second cap; re-encode above 50 MB in the browser (§8, §11) | The 50 MB limit only, with a clear message | [0004](decisions/0004-50mb-limit-no-compression.md) |
+| Creating a show; the show's creator reorders the setlist (§5, §6, §11) | Shows come from `schema.sql`; setlist order is the order songs were first tagged | [0005](decisions/0005-shows-from-schema.md) |
+| No testing plan | `node tests/run.mjs`: real screens in Chrome against a fake Supabase, no packages | [0006](decisions/0006-tests-with-a-fake-supabase.md) |
+| Song matching only (0002) | Plus the "ID" tag for unknown tracks, and a trigger that removes a song when its last clip leaves | [0007](decisions/0007-id-tag-and-empty-songs.md) |
+
+Everything else in §5 to §8 (the three tables, the access rules, `add_song`, the private `clips` bucket, signed links, Stories 1 and 6 traced as above) is built as described.
+
 ---
 
 *Like the PRD, this is a living document. When reality changes a decision, this file gets updated and a new decision record says why.*
