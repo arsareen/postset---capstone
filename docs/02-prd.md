@@ -29,7 +29,7 @@ The test is that you could screen record someone doing this end to end without e
 
 ## 4. In scope: the MVP being built this semester
 
-This is what gets built in `arsareen/postset---capstone` this fall, directed by the agent, with commit history to show it. It maps to the Must band of the backlog: stories 1, 6, and 7.
+This is what gets built in `arsareen/postset---capstone` this fall, directed by the agent, with commit history to show it. It maps to the Must band of the backlog: stories 1, 6, 7 and 11. *(Story 11, upload and tag, was added on Nov 29.)*
 
 A user can:
 
@@ -74,8 +74,17 @@ As a viewer, I want to see every angle anyone captured of a song, so I can pick 
 **Story 7. Browse by setlist.**
 As a viewer after a show, I want to browse clips organized by song rather than scrolling random uploads, so I can jump straight to the songs I care about.
 
-- Given an event has clips tagged to songs, when I open the event page, then clips are grouped and browsable by song.
-- Given no clips are tagged for an event yet, when I open the event page, then clips are still accessible in a default view rather than hidden.
+- Given an event has clips tagged to songs, when I open the event page, then clips are grouped and browsable by song in setlist order.
+- Given no clips are tagged for an event yet, when I open the event page, then I see a clear "no clips yet" view with a way to add the first clip, rather than a blank page.
+- Given the last clip of a song someone added is retagged or deleted, when I open the event page, then that song is gone from the setlist rather than sitting there with 0 clips. *(Added Nov 29, after a retagged song stayed behind with 0 clips.)*
+
+**Story 11. Upload and tag a clip.** *(Added Nov 29. The MVP always needed it, but no story said what it has to do; CP-M3 §11 flagged it.)*
+As a show-goer, I want to upload a clip from my phone and tag it to the song it is, so it lands on that song's page for everyone who was there.
+
+- Given I'm signed in and pick a video under 50 MB, when I choose the show and a song from its setlist and press Upload, then the clip appears on that song's page as one of its angles.
+- Given the song isn't on the setlist yet, when I type its name, then it's added to the end of the setlist, and someone typing the same title differently finds that song instead of making a second one.
+- Given I haven't picked a song, when I press Upload, then nothing uploads and I'm told to pick one or choose "Don't know it yet."
+- Given I'm signed out, when I open the upload page, then I'm sent to sign in first.
 
 ### Should
 
@@ -107,7 +116,7 @@ As a viewer, I want to search for a specific song or event, so I can jump straig
 
 Derived from the Must stories. Written so a builder can act on them without guessing.
 
-- The system must let a logged in user upload a video clip and associate it with an event.
+- The system must let a logged in user upload a video clip of up to 50 MB and associate it with an event, and must turn down a bigger file with a clear message before uploading. *(The 50 MB limit replaced CP-M3's 60-second cap and in-browser compression. See decision 0004.)*
 - The system must let the uploader tag a clip at upload time by picking a song from that show's setlist, typing a new song (added to the end of the setlist), or choosing "Don't know it yet", which tags it ID.
 - The system must match song titles on a cleaned-up version of the name (case, punctuation and spacing ignored), so differently typed titles of the same song land on a single song page within the same event.
 - The system must remove a song from the setlist when its last clip is retagged or deleted.
