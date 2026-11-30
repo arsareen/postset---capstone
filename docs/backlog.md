@@ -7,8 +7,8 @@
 **Story 1.** As a viewer, I want to open any song from a show I attended and watch it even if I never recorded it myself, so I don't have to hunt through scattered social posts hoping a stranger caught it.
 
 **Acceptance criteria**
-- [ ] Given a song was performed at an event and at least one clip has been uploaded for it, when I open that song's page, then I can watch a clip of it.
-- [ ] Given no one has uploaded a clip of a song yet, when I open that song's page, then I see a clear "no clips yet" state rather than an error or blank screen.
+- [x] Given a song was performed at an event and at least one clip has been uploaded for it, when I open that song's page, then I can watch a clip of it.
+- [x] Given no one has uploaded a clip of a song yet, when I open that song's page, then I see a clear "no clips yet" state rather than an error or blank screen.
 
 **Evidence.** CP-M1 concept brief, job story — "so I can stay in the moment and still watch any track later from every angle in the crowd." Interview Q3, Interviewee B — went back on YouTube after the show to find recordings of songs they didn't capture themselves.
 
@@ -27,8 +27,8 @@
 **Story 3.** As a show-goer, I want clips of a song to land together on that song's page no matter who uploaded them, so nobody has to text clips around after the show.
 
 **Acceptance criteria**
-- [ ] Given several attendees at the same event upload clips of the same song, when any user opens that song, then they see all of those clips together.
-- [ ] Given only one person recorded a song, when anyone else looks for it, then they can find and watch that clip without it being sent to them directly.
+- [x] Given several attendees at the same event upload clips of the same song, when any user opens that song, then they see all of those clips together.
+- [x] Given only one person recorded a song, when anyone else looks for it, then they can find and watch that clip without it being sent to them directly.
 
 **Evidence.** Interview Q3, Interviewee A — a specific song that everyone they were with loved, one person recorded it, and they sent it to each other afterward.
 
@@ -59,8 +59,8 @@
 **Story 6.** As a viewer, I want to see every angle anyone captured of a song, so I can pick the best view instead of settling for one shaky clip.
 
 **Acceptance criteria**
-- [ ] Given multiple people uploaded clips of the same song, when I open that song, then I see all available angles listed together.
-- [ ] Given only one angle exists for a song, when I open it, then the single clip displays correctly without a broken "compare angles" state.
+- [x] Given multiple people uploaded clips of the same song, when I open that song, then I see all available angles listed together.
+- [x] Given only one angle exists for a song, when I open it, then the single clip displays correctly without a broken "compare angles" state.
 
 **Evidence.** CP-M1 concept brief, pitch — "watch it from every angle in the crowd, even the songs they never recorded themselves." Own observed behaviour — regularly settling for a single bad-angle clip because no organized multi-angle option exists.
 
@@ -69,9 +69,9 @@
 **Story 7.** As a viewer after a show, I want to browse clips organized by the setlist rather than scrolling through random uploads, so I can jump straight to the songs I care about instead of digging through YouTube and hashtags.
 
 **Acceptance criteria**
-- [ ] Given an event has clips tagged to songs, when I open the event page, then clips are grouped and browsable by song in setlist order.
-- [ ] Given no clips have been tagged for an event yet, when I open the event page, then I see a clear "no clips yet" view with a way to add the first clip, rather than a blank page or a missing-setlist error.
-- [ ] Given the last clip of a song someone added is retagged to another song or deleted, when I open the event page, then that song is gone from the setlist rather than sitting there with 0 clips.
+- [x] Given an event has clips tagged to songs, when I open the event page, then clips are grouped and browsable by song in setlist order.
+- [x] Given no clips have been tagged for an event yet, when I open the event page, then I see a clear "no clips yet" view with a way to add the first clip, rather than a blank page or a missing-setlist error.
+- [x] Given the last clip of a song someone added is retagged to another song or deleted, when I open the event page, then that song is gone from the setlist rather than sitting there with 0 clips. (The test covers deleting; retagging was checked by hand on Nov 12.)
 
 **Evidence.** Interview Q3, Interviewee B — "if I didn't record then I would go back on YouTube to see recordings of it." The friction is that existing platforms don't organize content by song — you're searching blindly.
 
@@ -85,7 +85,7 @@
 
 **Acceptance criteria**
 - [ ] Given I recorded a song from a poor angle, when I open that song's page, then I can see other uploaded angles alongside mine.
-- [ ] Given no better angle exists yet, when I check, then my own clip is shown as the only available angle rather than implying a better one exists.
+- [x] Given no better angle exists yet, when I check, then my own clip is shown as the only available angle rather than implying a better one exists.
 
 **Evidence.** CP-M1 concept brief, persona — "wanting to watch the tracks they missed, or only caught from one bad spot in the back." Own observed behaviour — repeatedly watching back a clip from a bad position and wishing for a different vantage point.
 
@@ -119,10 +119,10 @@
 **Story 11.** As a show-goer, I want to upload a clip from my phone and tag it to the song it is, so it lands on that song's page for everyone who was there.
 
 **Acceptance criteria**
-- [ ] Given I'm signed in and pick a video under 50 MB, when I choose the show and a song from its setlist and press Upload, then the clip appears on that song's page as one of its angles.
-- [ ] Given the song isn't on the setlist yet, when I type its name, then it's added to the end of the setlist, and someone typing the same title differently ("pump up the JAM!") finds that song instead of making a second one.
-- [ ] Given I haven't picked a song, when I press Upload, then nothing uploads and I'm told to pick one or choose "Don't know it yet."
-- [ ] Given I'm signed out, when I open the upload page, then I'm sent to sign in first.
+- [x] Given I'm signed in and pick a video under 50 MB, when I choose the show and a song from its setlist and press Upload, then the clip appears on that song's page as one of its angles.
+- [x] Given the song isn't on the setlist yet, when I type its name, then it's added to the end of the setlist, and someone typing the same title differently ("pump up the JAM!") finds that song instead of making a second one.
+- [x] Given I haven't picked a song, when I press Upload, then nothing uploads and I'm told to pick one or choose "Don't know it yet."
+- [x] Given I'm signed out, when I open the upload page, then I'm sent to sign in first.
 
 **Evidence.** CP-M3 architecture §11: "Upload: in the MVP, but it has no Must story with acceptance criteria. Add one." Added Nov 29. **Why:** every Must story depends on clips existing, so uploading is part of the MVP, but until now no story said what it has to do.
 
@@ -140,6 +140,24 @@
 ## MVP Slice
 
 **Stories 1, 6, 7 and 11.** A user uploads a clip, tags it to a song on a known setlist, and any other user can browse that setlist and watch every available angle of any song — including ones they never recorded. You could screen-record someone doing this start to finish without saying "imagine it saves."
+
+## Status (Nov 29)
+
+A ticked criterion (`[x]`) is built and covered by an automated test in `tests/`. `docs/test-plan.md` names the test for each one. Unticked means it isn't covered by a test: built and checked by hand, or not built.
+
+| Story | Band | Status |
+|---|---|---|
+| 1. Watch a song I never recorded | Must | Built. Both criteria tested. |
+| 2. Record only the moments that matter | Should | Built: **Film a moment** on the Add screen opens the camera, and nothing asks about songs you didn't film. Checked by hand; no automated test, because the tests can't open a camera. |
+| 3. Clips of a song land together | Should | Built, as part of Story 6. Both criteria tested. |
+| 4. Know if someone already captured it | Won't | Not built. |
+| 5. Tag a standalone moment | Later | Replaced by the ID tag ("Don't know it yet") on Nov 29. See Story 5. |
+| 6. See every angle | Must | Built. Both criteria tested. |
+| 7. Browse by setlist | Must | Built. All three criteria tested. Reworded and extended on Nov 29. See Story 7. |
+| 8. A better angle than mine | Could | Built, as part of Story 6: your clip sits in the same angle strip as everyone else's. The "only my angle" criterion is tested. |
+| 9. Search songs and events | Should | Built. Checked by hand; no automated test yet. |
+| 10. Profile | Should | Cut down on Nov 29 to your account, your clips and sign out. See Story 10. Checked by hand. |
+| 11. Upload and tag a clip | Must | Built. All four criteria tested, including the full upload flow from two accounts. Added Nov 29. |
 
 ## Screen expectations (written before prototyping)
 
