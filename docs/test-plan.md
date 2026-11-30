@@ -16,7 +16,7 @@
 | 6 | AC2: Given only one angle exists, when I open it, then the single clip displays correctly without a broken "compare angles" state. | *a song with one angle plays it without a broken compare-angles strip* and *the uploader of the only angle is told it is theirs so far* (`story6-angles.test.mjs`). Check that there's no angle strip, the invite to add an angle shows, and the clip plays. |
 | 7 | AC1: Given an event has clips tagged to songs, when I open the event page, then clips are grouped and browsable by song. | *the event page groups clips by song, in setlist order, and each song opens* (`story7-setlist.test.mjs`). Checks the rows in setlist order with each song's count, that a song nobody filmed stays on the list, and that tapping a song opens its angles. |
 | 7 | AC2: Given no clips are tagged for an event yet, when I open the event page, then clips are still accessible in a default view rather than hidden. | *an event with no clips yet shows a default view with a way in* (`story7-setlist.test.mjs`). Checks the "No clips yet" banner, the 0/0/0 stats and the "Add the first clip" link to this show. |
-| 7 | AC3: Given the last clip of a song someone added is retagged to another song or deleted, when I open the event page, then that song is gone from the setlist. | *deleting your clip removes it, and the empty song leaves the setlist* (`upload-loop.test.mjs`). Covers deleting only; retagging was checked by hand on Nov 12. |
+| 7 | AC3: Given the last clip of a song someone added is retagged to another song or deleted, when I open the event page, then that song is gone from the setlist. | *deleting your clip removes it, and the empty song leaves the setlist* (`upload-loop.test.mjs`) and *moving my ID clip to a real song … the empty ID song leaves the setlist* (`accounts-retag-search.test.mjs`). |
 | 11 | AC1: Given I'm signed in and pick a video under 50 MB, when I choose the show and a song and press Upload, then the clip appears on that song's page as one of its angles. | *two people upload the same song and a third person sees and watches both angles* (`upload-loop.test.mjs`). |
 | 11 | AC2: Given the song isn't on the setlist yet, when I type its name, then it's added to the end of the setlist, and someone typing it differently finds that song instead of making a second one. | The same test: Maya adds "Pump up the jam", and Jon types "pump up the JAM!" and lands on her song. Afterwards the setlist has exactly one song. |
 | 11 | AC3: Given I haven't picked a song, when I press Upload, then nothing uploads and I'm told to pick one. | *uploading without picking a song is stopped with a clear message, and nothing is saved* (`upload-loop.test.mjs`). |
@@ -33,6 +33,14 @@ The whole MVP loop, through the real upload screen: *two people upload the same 
 - A song link that isn't on the setlist shows "Song not found" (`story1-watch.test.mjs`).
 - A show that doesn't exist shows "That show isn't on PostSet" (`story7-setlist.test.mjs`).
 - Access rule: only the uploader sees Retag and Delete. Deleting your only clip of a song you added removes the clip and the song (`upload-loop.test.mjs`).
+- A wrong password shows "That email and password don't match an account." Signing up sends you back to the page you were trying to open (`accounts-retag-search.test.mjs`).
+- Search with no matches says "Nothing matches" instead of showing a blank list (`accounts-retag-search.test.mjs`).
+
+## Outside the MVP slice, also tested
+
+- **Accounts:** create an account, sign out, and sign back in (`accounts-retag-search.test.mjs`).
+- **Retag:** moving a clip tagged ID to a real song makes it an angle of that song, and the empty ID song leaves the setlist (decision 0007).
+- **Story 9, search:** finds a song and a show, opens either one, and says when nothing matches. All three of its criteria are covered.
 
 ## Proof the tests catch breakage
 
@@ -49,6 +57,9 @@ For each covered path, I broke the app on purpose, ran the tests, then put the f
 | Every upload makes a new song, so the same song splits in two | `src/clips-store.js` | The MVP loop failed |
 | The "pick a song" check is removed | `src/add.js` | The no-song negative test failed |
 | Retag and Delete are shown to everyone | `src/song.js` | The access-rule test failed |
+| Retagging saves the show but not the new song | `src/clips-store.js` | The retag test failed |
+| Sign-in always goes home instead of back to the page you wanted | `src/signin.js` | The accounts test failed |
+| Search never matches a song | `src/search.js` | The Story 9 test failed |
 | Song search becomes case-sensitive | `src/song-key.js` | **Nothing failed.** "JAM" just turned into "the", and "pump up the" still matches "pump up the jam". The break above covers the real risk (one song splitting in two). |
 
 ## What I chose not to cover, and why
@@ -57,6 +68,5 @@ For each covered path, I broke the app on purpose, ran the tests, then put the f
 - **Real sign-up and sign-in against Supabase Auth**, including the email confirmation setting. The fake signs people in directly.
 - **Real video upload to Supabase Storage**: file size limits, slow networks, and the private bucket's signed links. The fake keeps no files and serves a 2-second fixture.
 - **Thumbnails and filming times from real phone videos** (iPhone `.MOV`/HEVC). The fixture is a small H.264 MP4.
-- **Retagging a clip** (`add.html?edit=`). It isn't in the MVP slice. Deleting is covered.
-- **Search (Story 9) and profile (Story 10)**: Should-band, not in the MVP slice.
+- **Profile (Story 10)**: Should-band, not in the MVP slice, and checked by hand.
 - **Phone browsers.** Tests run in desktop Chrome at a phone-sized screen, not Safari on iOS.
