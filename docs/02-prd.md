@@ -34,7 +34,7 @@ This is what gets built in `arsareen/postset---capstone` this fall, directed by 
 A user can:
 
 - upload a clip they filmed at an event
-- tag that clip to a song by typing the song name (free text)
+- tag that clip to a song by picking it from the show's setlist, or typing a new song, which joins the end of the setlist; or tag it ID ("Don't know it yet") when nobody knows the track. *(Changed Nov 29 from "typing the song name (free text)". See decisions 0002 and 0007.)*
 - browse an event by song and watch clips
 - when several people uploaded the same song, see all available angles together
 - open a song they never filmed themselves and watch a clip of it
@@ -107,8 +107,11 @@ As a viewer, I want to search for a specific song or event, so I can jump straig
 Derived from the Must stories. Written so a builder can act on them without guessing.
 
 - The system must let a logged in user upload a video clip and associate it with an event.
-- The system must let the uploader tag a clip with a song name entered as free text at upload time.
-- The system must group clips that share the same song name within the same event onto a single song page.
+- The system must let the uploader tag a clip at upload time by picking a song from that show's setlist, typing a new song (added to the end of the setlist), or choosing "Don't know it yet", which tags it ID.
+- The system must match song titles on a cleaned-up version of the name (case, punctuation and spacing ignored), so differently typed titles of the same song land on a single song page within the same event.
+- The system must remove a song from the setlist when its last clip is retagged or deleted.
+
+*Changed Nov 29: tagging was free text. Free text gave Story 7 no setlist order and split one song across several pages when people typed it differently (decision 0002). The ID tag and empty-song removal came from my own clips at real shows (decision 0007).*
 - The system must display all clips tagged to a song together on that song's page.
 - The system must show a clear empty state on a song page that has no clips yet.
 - The system must let a logged in user browse an event and see its songs.
@@ -119,7 +122,7 @@ Derived from the Must stories. Written so a builder can act on them without gues
 
 - **Biggest risk, cold start.** The promise (watch any song from any angle) only holds if a crowd contributes, not a handful of people. If enough attendees at the same show don't upload, coverage isn't real. This is the core risk.
 - **Willingness to share.** People may keep clips to themselves rather than add them to a shared pool.
-- **Free text song names.** Because song names are typed freely, slight spelling differences could split one song into two pages. Acceptable for the MVP; a cleaner song picker is a later consideration.
+- **Song names typed differently.** ~~Because song names are typed freely, slight spelling differences could split one song into two pages.~~ Handled by decision 0002 (Oct 22, built Nov 11): titles are picked from the show's setlist or matched on a cleaned-up key in the database (decision 0002). What's left: "deadmau5 - Strobe" with the artist typed first still makes a second page.
 
 ## 9. Roadmap (post capstone)
 
