@@ -39,7 +39,7 @@ A user can:
 - when several people uploaded the same song, see all available angles together
 - open a song they never filmed themselves and watch a clip of it
 
-Accounts: uploading requires a simple login so each clip has an owner. A single clip that has been shared or sent directly can be viewed without an account. To browse the library and watch more, an account is required.
+Accounts: uploading requires a simple login so each clip has an owner, and browsing or watching requires an account too. *(Changed Nov 29: a single shared clip was going to be viewable without an account. Share links were cut because the app runs only on localhost this semester, so a link can't reach anyone, and no MVP story needs them. See decision 0003.)*
 
 ## 5. Out of scope
 
@@ -50,6 +50,7 @@ The features below are deliberately not part of the capstone build. Everything e
 - **Wrapped style end of year stats.** Roadmap.
 - **Comments and likes.** Roadmap. Pulls in moderation, notifications, and a whole interaction layer the core doesn't need.
 - **In app video trimming and editing.** Roadmap.
+- **Share links** for watching one clip without an account. Cut Nov 29 (decision 0003): the app runs only locally this semester. Roadmap, once it's hosted.
 - **Live "someone is already recording this" coverage signal** (backlog story 4). Needs real time data and enough users for the signal to be trustworthy. Showing zero coverage at launch would undercut confidence rather than build it. Roadmap.
 
 ## 6. User stories and acceptance criteria
@@ -116,7 +117,7 @@ Derived from the Must stories. Written so a builder can act on them without gues
 - The system must show a clear empty state on a song page that has no clips yet.
 - The system must let a logged in user browse an event and see its songs.
 - The system must let a viewer open and play any clip on a song page, including songs the viewer did not upload.
-- The system must require login for uploading and for browsing the library, and must allow a single directly shared clip to be viewed without an account.
+- The system must require login for uploading, browsing and watching. Signed out, every screen sends you to sign in. *(Changed Nov 29: shared-clip viewing without an account was cut. See decision 0003.)*
 
 ## 8. Assumptions and risks
 
@@ -132,6 +133,7 @@ On the record as intended, but out of this semester's build:
 - Wrapped style end of year stats
 - Comments and likes
 - In app video trimming and editing
+- Share links (decision 0003)
 - Live coverage signal (story 4)
 - Standalone moment tagging (story 5) and better angle discovery (story 8)
 
