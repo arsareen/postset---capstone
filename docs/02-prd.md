@@ -105,10 +105,14 @@ As a viewer, I want to search for a specific song or event, so I can jump straig
 
 - Given clips exist for a song, when I search that song's name, then matching songs appear in the results.
 - Given I search an event name, when the results load, then I can open that event and browse its songs.
+- Given nothing matches what I typed, when the results load, then I see a clear "nothing matches" message rather than a blank screen.
+
+**Story 10. A simple profile.** *(Added to the backlog Oct 22, cut down Nov 29.)*
+As an uploader, I want a profile page, so I can see the clips I've added and the shows I filmed in one place. Built: your account, your clips newest first, and sign out. Cut for now: display name, handle, photo and bio, because sign-in moved to Supabase accounts and none of them are needed for the MVP loop.
 
 ### Could
 
-**Story 5. Tag a standalone moment.** As an uploader, I want to tag a clip as a highlight moment not tied to a song, so a one-off like a guest cameo isn't lost or forced into the wrong song's page.
+**Story 5. Tag a standalone moment.** As an uploader, I want to tag a clip as a highlight moment not tied to a song, so a one-off like a guest cameo isn't lost or forced into the wrong song's page. *(Replaced Nov 29 by the ID tag, "Don't know it yet": at real shows the problem was not knowing a track's name, and all 6 of my own clips started out as ID. Moment tags move to the roadmap.)*
 
 **Story 8. Find a better angle than mine.** As a viewer who recorded from a bad spot, I want to see someone else's better-positioned clip of that same song, so a poor vantage point doesn't ruin my only record of the moment.
 
@@ -149,3 +153,5 @@ On the record as intended, but out of this semester's build:
 ---
 
 *This PRD is a living spec. It will be revised as the build progresses, and those revisions are part of the capstone evidence.*
+
+**Revisions.** Oct 22: CP-M3 found tagging needed a setlist (decision 0002). Nov 29: brought in line with what was built and with `docs/backlog.md`. That covers song tagging and the ID tag, no share links, Story 11 and Story 7's third criterion, the 50 MB limit, Story 9's third criterion, Story 10, and Story 5 replaced. Each change has its reason next to it and in `docs/decisions/` 0002 to 0007.
