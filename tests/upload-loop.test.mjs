@@ -1,0 +1,109 @@
+// The MVP slice end to end (docs/backlog.md, "MVP Slice"): a user uploads a
+// clip, tags it to a song on the setlist, and another user browses the setlist
+// and watches every angle. This is the flow it would be most embarrassing to
+// ship broken, so it goes through the real upload screen, not seeded rows.
+// Also: the negative cases and the access rule (only the uploader can change a clip).
+import { expect } from './run.mjs';
+import { maya, jon, viewer, show, pumpUpTheJam, clip, songPage } from './data.mjs';
+
+// Upload tests/fixtures/clip.mp4 through add.html: type `typed` in the song box,
+// then either add it as a new song (`pick` empty) or tap the setlist song titled `pick`.
+async function uploadClip(t, typed, pick) {
+  await t.open('add.html?show=anotr-pacha-nyc');
+  await t.chooseFile('#roll-input', 'clip.mp4');
+  await t.waitForText('clip.mp4', '.picked');
+  await t.click('[data-show="anotr-pacha-nyc"]');
+  await t.click('#next');
+  await t.waitFor('#song-q');
+  await t.type('#song-q', typed);
+  if (!pick) await t.click('#use-new');
+  else await t.click(`[data-title="${pick}"]`);
+  await t.click('#save');
+  await t.waitForText('It’s in.', '#main');
+}
+
+export default {
+  'MVP loop: two people upload the same song and a third person sees and watches both angles': async (t) => {
+    await t.seed({ users: [maya, jon, viewer], shows: [show], signedInAs: maya.id });
+
+    // Maya uploads the first clip. The show has no setlist yet, so her tag starts it.
+    await uploadClip(t, 'Pump up the jam');
+    await t.waitForText('You’re angle 1 of 1', '#added-line');
+
+    // Jon types it differently; the search still finds Maya's song, and he taps it.
+    await t.js(() => window.db.auth.signOut());
+    await t.js(() => window.db.auth.signInWithPassword({ email: 'jon@test.dev', password: 'secret123' }));
+    await uploadClip(t, 'pump up the JAM!', 'Pump up the jam');
+    await t.waitForText('You’re angle 2 of 2', '#added-line');
+
+    // A viewer who filmed nothing browses the setlist and opens the song.
+    await t.js(() => window.db.auth.signOut());
+    await t.js(() => window.db.auth.signInWithPassword({ email: 'viewer@test.dev', password: 'secret123' }));
+    await t.open('event.html?show=anotr-pacha-nyc');
+    await t.waitFor('.setlist li');
+    expect(await t.count('.setlist li')).toBe(1);
+    expect(await t.text('.setlist li')).toContain('Pump up the jam');
+    await t.clickText('Pump up the jam', '.setlist a');
+    await t.waitForText('2 angles', '#angles');
+    await t.waitFor(() => document.getElementById('video').readyState >= 2, { what: 'the first angle to play' });
+
+    // What actually got saved: two clips, one song, each owned by its uploader.
+    const db = await t.db();
+    expect(db.setlist_songs.map((s) => s.title)).toEqual(['Pump up the jam']);
+    expect(db.clips.map((c) => c.uploaded_by).sort()).toEqual(['u-jon', 'u-maya']);
+    expect(db.storage.length).toBeTruthy();
+    expect(t.errors).toEqual([]);
+  },
+
+  'Negative: uploading without picking a song is stopped with a clear message, and nothing is saved': async (t) => {
+    await t.seed({ users: [maya], shows: [show], setlist_songs: [pumpUpTheJam], signedInAs: maya.id });
+    await t.open('add.html?show=anotr-pacha-nyc');
+    await t.chooseFile('#roll-input', 'clip.mp4');
+    await t.click('[data-show="anotr-pacha-nyc"]');
+    await t.click('#next');
+    await t.click('#save'); // no song picked
+    await t.waitForText('Pick the song, or “Don’t know it yet”.', '#song-foot');
+    const db = await t.db();
+    expect(db.clips.length).toBe(0);
+    expect(db.storage.length).toBe(0);
+  },
+
+  'Negative: signed out, the upload page sends you to sign in first': async (t) => {
+    await t.seed({ users: [maya], shows: [show] });
+    await t.open('add.html?show=anotr-pacha-nyc');
+    await t.waitFor(() => location.pathname.endsWith('signin.html'), { what: 'the sign-in page' });
+    expect(await t.url()).toContain('next=add.html');
+  },
+
+  'Access rule: only the uploader sees Retag and Delete on a clip': async (t) => {
+    await t.seed({
+      users: [maya, viewer], shows: [show], setlist_songs: [pumpUpTheJam],
+      clips: [clip('maya-1', maya, pumpUpTheJam, '2026-10-11T01:10:00Z')], signedInAs: viewer.id,
+    });
+    await t.open(songPage(pumpUpTheJam));
+    await t.waitFor('#badge b');
+    expect(await t.js(() => document.getElementById('mine').hidden)).toBe(true);
+    expect(await t.count('#mine a, #mine button')).toBe(0);
+
+    // The owner, on the same page, gets both.
+    await t.js(() => window.db.auth.signOut());
+    await t.js(() => window.db.auth.signInWithPassword({ email: 'maya@test.dev', password: 'secret123' }));
+    await t.open(songPage(pumpUpTheJam));
+    await t.waitFor('#mine a');
+    expect(await t.js(() => [...document.querySelectorAll('#mine a, #mine button')].map((b) => b.textContent))).toEqual(['Retag', 'Delete']);
+  },
+
+  'Access rule: deleting your clip removes it, and the empty song leaves the setlist': async (t) => {
+    await t.seed({
+      users: [maya], shows: [show], setlist_songs: [{ ...pumpUpTheJam, created_by: maya.id }],
+      clips: [clip('maya-1', maya, pumpUpTheJam, '2026-10-11T01:10:00Z')], signedInAs: maya.id,
+    });
+    await t.open(songPage(pumpUpTheJam));
+    await t.click('#del');
+    await t.click('#yes-del');
+    await t.waitForText('Song not found');
+    const db = await t.db();
+    expect(db.clips.length).toBe(0);
+    expect(db.setlist_songs.length).toBe(0);
+  },
+};
