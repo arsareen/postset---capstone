@@ -52,6 +52,8 @@
 
 **Evidence.** Interview Q1, Interviewee B — described J Cole bringing a fan onstage to sing a verse as one of the standout memories of the night, a moment that doesn't map cleanly to a single song title.
 
+**Changed (Nov 29): replaced by "Don't know it yet."** Moment tags aren't built. Instead, at upload you can pick **Don't know it yet**, which tags the clip **ID** (what DJ crowds call an unreleased or unidentified track) so it can be retagged once someone finds the name. **Why:** at real shows the problem was not knowing a track's name, not tagging non-song moments. All 6 of my own clips from ANOTR and Luke Dean & Max Dean started out tagged ID. Moment tags move to Later.
+
 ---
 
 **Story 6.** As a viewer, I want to see every angle anyone captured of a song, so I can pick the best view instead of settling for one shaky clip.
@@ -113,7 +115,7 @@
 |---|---|---|
 | **Must** | 1, 6, 7 | These are the product. A user uploads a clip, it's organized by setlist (7), anyone can open a song and watch it (1), and if multiple people uploaded the same song you see all of them (6). Without any one of these, the app doesn't do its core job. |
 | **Should** | 2, 3, 9, 10 | Selective recording (2) and attendees pooling clips (3) came from strong interview evidence. Search (9) and profiles (10) make the app easier to get around and show whose clip is whose. The product still does its core job without any of them on day one. |
-| **Could** | 5, 8 | Moment tagging (5) and finding a better angle than yours (8) are nice once the library has volume. Neither is load-bearing for a first demo. |
+| **Could** | 8 | Finding a better angle than yours (8) is nice once the library has volume. It isn't load-bearing for a first demo. Moment tagging (5) was here until Nov 29; it was replaced by the ID tag (see Story 5). |
 | **Won't** | 4 | Live coverage signals ("someone's already recording this") require real-time data and critical mass to be meaningful. Showing "0 people recording" at launch actively undermines confidence rather than building it. Revisit once there's enough user activity for the signal to be trustworthy. |
 
 ## MVP Slice
@@ -125,7 +127,7 @@
 - Shows list (home). My events, each one tappable to open it. No story asks for this but I need it to get around.
 - Event page. Story 7. One show's setlist in order, each song a row, tap to open that song.
 - Song page. Stories 1, 3, 6, 8. Open a song and see every uploaded clip as different angles I can pick from. The core screen.
-- Upload and tag. Stories 2, 5. Add a clip, tag it to a song, or tag it as a standalone moment.
+- Upload and tag. Stories 2, 5. Add a clip, tag it to a song, or tag it as a standalone moment. (Built as: tag it to a song, or "Don't know it yet" for an ID. See Story 5.)
 
 Story 4 is in the Won't band so it sits out.
 
