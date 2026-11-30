@@ -255,6 +255,11 @@ export function expect(actual) {
 
 // ---------- run ----------
 async function main() {
+  // The runner talks to Chrome with Node's built-in WebSocket, which Node 22 added.
+  if (typeof WebSocket === 'undefined') {
+    console.error(`The tests need Node.js 22 or newer; this is Node ${process.versions.node}. Install it from nodejs.org, then run again.`);
+    process.exit(1);
+  }
   const filter = (process.argv[2] || '').toLowerCase();
   const files = fs.readdirSync(HERE).filter((f) => f.endsWith('.test.mjs')).sort();
   const tests = [];
