@@ -112,6 +112,8 @@
 
 **Evidence.** CP-M2 PRD §4 — "uploading requires a simple login so each clip has an owner"; a profile is how that owner shows up to everyone else. Not from the interviews: this came up during the build. Worth asking in the next round whether people care who filmed an angle.
 
+**Changed (Nov 29): cut down.** Built: Profile shows the account you're signed in as, how many clips and shows you've filmed, and your clips newest first, each opening its song; plus Add a clip and Sign out. Cut for now: display name, handle, photo, city, bio and favorite artists (criteria 1 to 3). **Why:** sign-in moved to Supabase accounts, and none of those fields are needed for the MVP loop of upload, tag and watch. They move to Later.
+
 ---
 
 **Story 11.** As a show-goer, I want to upload a clip from my phone and tag it to the song it is, so it lands on that song's page for everyone who was there.
@@ -151,5 +153,5 @@ Story 4 is in the Won't band so it sits out.
 ## Screens added during the build
 
 - Search. Story 9. One box for shows and songs, narrowing as you type.
-- Profile. Story 10. View and edit your name, handle, photo, city, bio and favorite artists; your shows underneath. Saved on the device until Week 10.
+- Profile. Story 10. Who you're signed in as, your clips and the shows you filmed, and sign out. (The editable name, handle, photo, city, bio and favorite artists were cut on Nov 29. See Story 10.)
 - Tab bar on every screen: Shows, Search, Record, Add, Profile.
