@@ -53,7 +53,7 @@ For each covered path, I broke the app on purpose, ran the tests, then put the f
 
 ## What I chose not to cover, and why
 
-- **The database rules themselves** (row-level security, the `add_song` function, the trigger that drops an empty song). They live in Supabase, and the tests run against a fake that copies them. A passing test proves the screens follow the rules, not that Supabase enforces them. These were checked by hand in the Supabase SQL editor during Workshop 5. A real check would need a test Supabase project.
+- **The database rules themselves** (row-level security, the `add_song` function, the trigger that drops an empty song). They live in Supabase, and the tests run against a fake that copies them. A passing test proves the screens follow the rules, not that Supabase enforces them. They're checked by hand, not by this suite. A real automated check would need a separate test Supabase project.
 - **Real sign-up and sign-in against Supabase Auth**, including the email confirmation setting. The fake signs people in directly.
 - **Real video upload to Supabase Storage**: file size limits, slow networks, and the private bucket's signed links. The fake keeps no files and serves a 2-second fixture.
 - **Thumbnails and filming times from real phone videos** (iPhone `.MOV`/HEVC). The fixture is a small H.264 MP4.
