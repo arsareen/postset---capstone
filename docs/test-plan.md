@@ -4,7 +4,7 @@
 
 **How they work.** Each test opens the real screens in `src/` in headless Chrome, with a fake Supabase (`tests/fake-supabase.js`) holding made-up shows, songs and clips. The fake copies the rules in `supabase/schema.sql` that the screens depend on. The tests were written from the acceptance criteria in `docs/02-prd.md`, not from the code, and no app code was changed to make them pass.
 
-**MVP slice:** Stories 1, 6 and 7 (`docs/backlog.md`, "MVP Slice"): upload a clip, tag it to a song, and anyone can browse the setlist and watch every angle.
+**MVP slice:** Stories 1, 6, 7 and 11 (`docs/backlog.md`, "MVP Slice"): upload a clip, tag it to a song, and anyone can browse the setlist and watch every angle. Story 11 (upload and tag) and Story 7's third criterion were added to the backlog on Nov 29.
 
 ## Every MVP acceptance criterion and its test
 
@@ -16,6 +16,11 @@
 | 6 | AC2: Given only one angle exists, when I open it, then the single clip displays correctly without a broken "compare angles" state. | *a song with one angle plays it without a broken compare-angles strip* and *the uploader of the only angle is told it is theirs so far* (`story6-angles.test.mjs`). Check that there's no angle strip, the invite to add an angle shows, and the clip plays. |
 | 7 | AC1: Given an event has clips tagged to songs, when I open the event page, then clips are grouped and browsable by song. | *the event page groups clips by song, in setlist order, and each song opens* (`story7-setlist.test.mjs`). Checks the rows in setlist order with each song's count, that a song nobody filmed stays on the list, and that tapping a song opens its angles. |
 | 7 | AC2: Given no clips are tagged for an event yet, when I open the event page, then clips are still accessible in a default view rather than hidden. | *an event with no clips yet shows a default view with a way in* (`story7-setlist.test.mjs`). Checks the "No clips yet" banner, the 0/0/0 stats and the "Add the first clip" link to this show. |
+| 7 | AC3: Given the last clip of a song someone added is retagged to another song or deleted, when I open the event page, then that song is gone from the setlist. | *deleting your clip removes it, and the empty song leaves the setlist* (`upload-loop.test.mjs`). Covers deleting only; retagging was checked by hand on Nov 12. |
+| 11 | AC1: Given I'm signed in and pick a video under 50 MB, when I choose the show and a song and press Upload, then the clip appears on that song's page as one of its angles. | *two people upload the same song and a third person sees and watches both angles* (`upload-loop.test.mjs`). |
+| 11 | AC2: Given the song isn't on the setlist yet, when I type its name, then it's added to the end of the setlist, and someone typing it differently finds that song instead of making a second one. | The same test: Maya adds "Pump up the jam", and Jon types "pump up the JAM!" and lands on her song. Afterwards the setlist has exactly one song. |
+| 11 | AC3: Given I haven't picked a song, when I press Upload, then nothing uploads and I'm told to pick one. | *uploading without picking a song is stopped with a clear message, and nothing is saved* (`upload-loop.test.mjs`). |
+| 11 | AC4: Given I'm signed out, when I open the upload page, then I'm sent to sign in first. | *signed out, the upload page sends you to sign in first* (`upload-loop.test.mjs`). |
 
 ## The flow that would be most embarrassing to ship broken
 
