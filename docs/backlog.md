@@ -71,7 +71,7 @@
 **Acceptance criteria**
 - [x] Given an event has clips tagged to songs, when I open the event page, then clips are grouped and browsable by song in setlist order.
 - [x] Given no clips have been tagged for an event yet, when I open the event page, then I see a clear "no clips yet" view with a way to add the first clip, rather than a blank page or a missing-setlist error.
-- [x] Given the last clip of a song someone added is retagged to another song or deleted, when I open the event page, then that song is gone from the setlist rather than sitting there with 0 clips. (The test covers deleting; retagging was checked by hand on Nov 12.)
+- [x] Given the last clip of a song someone added is retagged to another song or deleted, when I open the event page, then that song is gone from the setlist rather than sitting there with 0 clips.
 
 **Evidence.** Interview Q3, Interviewee B — "if I didn't record then I would go back on YouTube to see recordings of it." The friction is that existing platforms don't organize content by song — you're searching blindly.
 
@@ -94,9 +94,9 @@
 **Story 9.** As a viewer, I want to search for a specific song or event, so I can jump straight to what I'm looking for instead of browsing through everything, the way I currently dig blindly through YouTube and hashtags.
 
 **Acceptance criteria**
-- [ ] Given clips exist for a song, when I search that song's name, then matching songs appear in the results.
-- [ ] Given I search an event name, when the results load, then I can open that event and browse its songs.
-- [ ] Given nothing matches what I typed, when the results load, then I see a clear "nothing matches" message rather than a blank screen.
+- [x] Given clips exist for a song, when I search that song's name, then matching songs appear in the results.
+- [x] Given I search an event name, when the results load, then I can open that event and browse its songs.
+- [x] Given nothing matches what I typed, when the results load, then I see a clear "nothing matches" message rather than a blank screen.
 
 **Evidence.** Interview Q3, Interviewee B — "if I didn't record then I would go back on YouTube to see recordings of it," which means searching blindly by song name. In the CP-M2 PRD as a Should; added here so the backlog matches it.
 
@@ -155,7 +155,7 @@ A ticked criterion (`[x]`) is built and covered by an automated test in `tests/`
 | 6. See every angle | Must | Built. Both criteria tested. |
 | 7. Browse by setlist | Must | Built. All three criteria tested. Reworded and extended on Nov 29. See Story 7. |
 | 8. A better angle than mine | Could | Built, as part of Story 6: your clip sits in the same angle strip as everyone else's. The "only my angle" criterion is tested. |
-| 9. Search songs and events | Should | Built. Checked by hand; no automated test yet. |
+| 9. Search songs and events | Should | Built. All three criteria tested. |
 | 10. Profile | Should | Cut down on Nov 29 to your account, your clips and sign out. See Story 10. Checked by hand. |
 | 11. Upload and tag a clip | Must | Built. All four criteria tested, including the full upload flow from two accounts. Added Nov 29. |
 
