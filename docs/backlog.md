@@ -71,10 +71,13 @@
 **Acceptance criteria**
 - [ ] Given an event has clips tagged to songs, when I open the event page, then clips are grouped and browsable by song in setlist order.
 - [ ] Given no clips have been tagged for an event yet, when I open the event page, then I see a clear "no clips yet" view with a way to add the first clip, rather than a blank page or a missing-setlist error.
+- [ ] Given the last clip of a song someone added is retagged to another song or deleted, when I open the event page, then that song is gone from the setlist rather than sitting there with 0 clips.
 
 **Evidence.** Interview Q3, Interviewee B — "if I didn't record then I would go back on YouTube to see recordings of it." The friction is that existing platforms don't organize content by song — you're searching blindly.
 
 **Changed (Nov 29): the setlist is built from uploads.** Nobody types a setlist in ahead of time. The first song someone tags starts a show's setlist, and each new song joins the end (decision [0002](decisions/0002-setlist-and-song-tagging.md)). Both criteria are reworded to match. **Why:** nobody knows the full setlist during a show, and waiting for one person to type it in would block every upload. This was decided on Oct 22, but the backlog still described a setlist that's added first.
+
+**Changed (Nov 29): added the third criterion.** **Why:** on Nov 12 I retagged my Pacha Ibiza clip from ID to "Technotronic - Pump up the jam", and the old song stayed on the setlist with 0 clips. It's fixed in the database (a trigger removes the song when its last clip leaves), and this criterion keeps it fixed.
 
 ---
 
