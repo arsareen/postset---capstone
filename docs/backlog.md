@@ -69,10 +69,12 @@
 **Story 7.** As a viewer after a show, I want to browse clips organized by the setlist rather than scrolling through random uploads, so I can jump straight to the songs I care about instead of digging through YouTube and hashtags.
 
 **Acceptance criteria**
-- [ ] Given an event has a setlist with clips tagged to songs, when I open the event page, then clips are grouped and browsable by song in setlist order.
-- [ ] Given no setlist has been added for an event yet, when I open the event page, then clips are still accessible in a default view rather than hidden behind a missing setlist.
+- [ ] Given an event has clips tagged to songs, when I open the event page, then clips are grouped and browsable by song in setlist order.
+- [ ] Given no clips have been tagged for an event yet, when I open the event page, then I see a clear "no clips yet" view with a way to add the first clip, rather than a blank page or a missing-setlist error.
 
 **Evidence.** Interview Q3, Interviewee B — "if I didn't record then I would go back on YouTube to see recordings of it." The friction is that existing platforms don't organize content by song — you're searching blindly.
+
+**Changed (Nov 29): the setlist is built from uploads.** Nobody types a setlist in ahead of time. The first song someone tags starts a show's setlist, and each new song joins the end (decision [0002](decisions/0002-setlist-and-song-tagging.md)). Both criteria are reworded to match. **Why:** nobody knows the full setlist during a show, and waiting for one person to type it in would block every upload. This was decided on Oct 22, but the backlog still described a setlist that's added first.
 
 ---
 
@@ -125,7 +127,7 @@
 ## Screen expectations (written before prototyping)
 
 - Shows list (home). My events, each one tappable to open it. No story asks for this but I need it to get around.
-- Event page. Story 7. One show's setlist in order, each song a row, tap to open that song.
+- Event page. Story 7. One show's setlist in order, each song a row, tap to open that song. (The setlist grows as clips are tagged. See Story 7.)
 - Song page. Stories 1, 3, 6, 8. Open a song and see every uploaded clip as different angles I can pick from. The core screen.
 - Upload and tag. Stories 2, 5. Add a clip, tag it to a song, or tag it as a standalone moment. (Built as: tag it to a song, or "Don't know it yet" for an ID. See Story 5.)
 
