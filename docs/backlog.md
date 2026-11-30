@@ -114,18 +114,30 @@
 
 ---
 
+**Story 11.** As a show-goer, I want to upload a clip from my phone and tag it to the song it is, so it lands on that song's page for everyone who was there.
+
+**Acceptance criteria**
+- [ ] Given I'm signed in and pick a video under 50 MB, when I choose the show and a song from its setlist and press Upload, then the clip appears on that song's page as one of its angles.
+- [ ] Given the song isn't on the setlist yet, when I type its name, then it's added to the end of the setlist, and someone typing the same title differently ("pump up the JAM!") finds that song instead of making a second one.
+- [ ] Given I haven't picked a song, when I press Upload, then nothing uploads and I'm told to pick one or choose "Don't know it yet."
+- [ ] Given I'm signed out, when I open the upload page, then I'm sent to sign in first.
+
+**Evidence.** CP-M3 architecture §11: "Upload: in the MVP, but it has no Must story with acceptance criteria. Add one." Added Nov 29. **Why:** every Must story depends on clips existing, so uploading is part of the MVP, but until now no story said what it has to do.
+
+---
+
 ## MoSCoW
 
 | Band | Stories | Reasoning |
 |---|---|---|
-| **Must** | 1, 6, 7 | These are the product. A user uploads a clip, it's organized by setlist (7), anyone can open a song and watch it (1), and if multiple people uploaded the same song you see all of them (6). Without any one of these, the app doesn't do its core job. |
+| **Must** | 1, 6, 7, 11 | These are the product. Story 11 (upload and tag) joined on Nov 29: the MVP always needed it, but no story covered it. A user uploads a clip, it's organized by setlist (7), anyone can open a song and watch it (1), and if multiple people uploaded the same song you see all of them (6). Without any one of these, the app doesn't do its core job. |
 | **Should** | 2, 3, 9, 10 | Selective recording (2) and attendees pooling clips (3) came from strong interview evidence. Search (9) and profiles (10) make the app easier to get around and show whose clip is whose. The product still does its core job without any of them on day one. |
 | **Could** | 8 | Finding a better angle than yours (8) is nice once the library has volume. It isn't load-bearing for a first demo. Moment tagging (5) was here until Nov 29; it was replaced by the ID tag (see Story 5). |
 | **Won't** | 4 | Live coverage signals ("someone's already recording this") require real-time data and critical mass to be meaningful. Showing "0 people recording" at launch actively undermines confidence rather than building it. Revisit once there's enough user activity for the signal to be trustworthy. |
 
 ## MVP Slice
 
-**Stories 1, 6, and 7.** A user uploads a clip, tags it to a song on a known setlist, and any other user can browse that setlist and watch every available angle of any song — including ones they never recorded. You could screen-record someone doing this start to finish without saying "imagine it saves."
+**Stories 1, 6, 7 and 11.** A user uploads a clip, tags it to a song on a known setlist, and any other user can browse that setlist and watch every available angle of any song — including ones they never recorded. You could screen-record someone doing this start to finish without saying "imagine it saves."
 
 ## Screen expectations (written before prototyping)
 
