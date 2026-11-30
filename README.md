@@ -78,7 +78,7 @@ You need Node 22 or newer and Google Chrome. There's nothing to install, and you
 - `SHOW=1 node tests/run.mjs` opens a visible Chrome window so you can watch.
 - A failing test saves a screenshot to `tests/screenshots/`.
 
-Tests live in `tests/*.test.mjs`. `tests/smoke.test.mjs` is the example to copy.
+Tests live in `tests/*.test.mjs`, one file per story plus the full upload loop. `docs/test-plan.md` lists each acceptance criterion beside the test that covers it, and what the tests don't cover.
 
 ## What's in here
 

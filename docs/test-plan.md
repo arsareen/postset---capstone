@@ -1,0 +1,57 @@
+# Test plan
+
+**Run the tests:** `node tests/run.mjs` (Node 22+ and Google Chrome; no `.env` or Supabase needed). See the README.
+
+**How they work.** Each test opens the real screens in `src/` in headless Chrome, with a fake Supabase (`tests/fake-supabase.js`) holding made-up shows, songs and clips. The fake copies the rules in `supabase/schema.sql` that the screens depend on. The tests were written from the acceptance criteria in `docs/02-prd.md`, not from the code, and no app code was changed to make them pass.
+
+**MVP slice:** Stories 1, 6 and 7 (`docs/backlog.md`, "MVP Slice"): upload a clip, tag it to a song, and anyone can browse the setlist and watch every angle.
+
+## Every MVP acceptance criterion and its test
+
+| Story | Acceptance criterion | Test (file) |
+|---|---|---|
+| 1 | AC1: Given a song was performed and at least one clip exists for it, when I open that song's page, then I can watch a clip of it. | *a viewer who filmed nothing can watch a song someone else uploaded* (`story1-watch.test.mjs`). Checks that the video loads someone else's clip, has a frame, and its clock moves. |
+| 1 | AC2: Given no one has uploaded a clip of a song yet, when I open that song's page, then I see a clear "no clips yet" state rather than an error or blank screen. | *a song with no clips yet shows a clear empty state* (`story1-watch.test.mjs`). Checks the "No clips of … yet" message, the "Add the first angle" button and the neighboring songs, and that there's no player and no error. |
+| 6 | AC1: Given multiple people uploaded clips of the same song, when I open that song, then I see all available angles listed together. | *every angle of a song from different people is listed together* and *another song on the setlist keeps its own section of angles* (`story6-angles.test.mjs`). Check all 3 angles from 2 people in filming order, switching angles, and that another song's clip never mixes in. |
+| 6 | AC2: Given only one angle exists, when I open it, then the single clip displays correctly without a broken "compare angles" state. | *a song with one angle plays it without a broken compare-angles strip* and *the uploader of the only angle is told it is theirs so far* (`story6-angles.test.mjs`). Check that there's no angle strip, the invite to add an angle shows, and the clip plays. |
+| 7 | AC1: Given an event has clips tagged to songs, when I open the event page, then clips are grouped and browsable by song. | *the event page groups clips by song, in setlist order, and each song opens* (`story7-setlist.test.mjs`). Checks the rows in setlist order with each song's count, that a song nobody filmed stays on the list, and that tapping a song opens its angles. |
+| 7 | AC2: Given no clips are tagged for an event yet, when I open the event page, then clips are still accessible in a default view rather than hidden. | *an event with no clips yet shows a default view with a way in* (`story7-setlist.test.mjs`). Checks the "No clips yet" banner, the 0/0/0 stats and the "Add the first clip" link to this show. |
+
+## The flow that would be most embarrassing to ship broken
+
+The whole MVP loop, through the real upload screen: *two people upload the same song and a third person sees and watches both angles* (`upload-loop.test.mjs`). Maya uploads `tests/fixtures/clip.mp4` and types a new song. Jon types the same song differently ("pump up the JAM!"), and it still finds hers. A viewer who filmed nothing opens the setlist, sees one song, opens it and sees "2 angles". The test then checks the saved data: one song, two clips, each owned by its uploader.
+
+## Negative, error and edge cases
+
+- Uploading without picking a song is stopped with "Pick the song, or 'Don't know it yet'", and nothing is saved (`upload-loop.test.mjs`).
+- Signed out, the upload page and the home page send you to sign in (`upload-loop.test.mjs`, `smoke.test.mjs`).
+- A song link that isn't on the setlist shows "Song not found" (`story1-watch.test.mjs`).
+- A show that doesn't exist shows "That show isn't on PostSet" (`story7-setlist.test.mjs`).
+- Access rule: only the uploader sees Retag and Delete. Deleting your only clip of a song you added removes the clip and the song (`upload-loop.test.mjs`).
+
+## Proof the tests catch breakage
+
+For each covered path, I broke the app on purpose, ran the tests, then put the file back with `git checkout`.
+
+| What I broke | File | Result |
+|---|---|---|
+| The song page never gives the video its file | `src/song.js` | Story 1 AC1 failed |
+| A song with no clips draws nothing | `src/song.js` | Story 1 AC2 and the "song not found" edge case failed |
+| The one-clip layout is skipped | `src/song.js` | Both Story 6 AC2 tests failed |
+| The setlist comes back in reverse order | `src/clips-store.js` | Story 7 AC1 failed |
+| Every song row links to upload instead of its angles | `src/event.js` | Story 7 AC1 failed |
+| The empty-show banner is removed | `src/event.js` | Story 7 AC2 failed |
+| Every upload makes a new song, so the same song splits in two | `src/clips-store.js` | The MVP loop failed |
+| The "pick a song" check is removed | `src/add.js` | The no-song negative test failed |
+| Retag and Delete are shown to everyone | `src/song.js` | The access-rule test failed |
+| Song search becomes case-sensitive | `src/song-key.js` | **Nothing failed.** "JAM" just turned into "the", and "pump up the" still matches "pump up the jam". The break above covers the real risk (one song splitting in two). |
+
+## What I chose not to cover, and why
+
+- **The database rules themselves** (row-level security, the `add_song` function, the trigger that drops an empty song). They live in Supabase, and the tests run against a fake that copies them. A passing test proves the screens follow the rules, not that Supabase enforces them. These were checked by hand in the Supabase SQL editor during Workshop 5. A real check would need a test Supabase project.
+- **Real sign-up and sign-in against Supabase Auth**, including the email confirmation setting. The fake signs people in directly.
+- **Real video upload to Supabase Storage**: file size limits, slow networks, and the private bucket's signed links. The fake keeps no files and serves a 2-second fixture.
+- **Thumbnails and filming times from real phone videos** (iPhone `.MOV`/HEVC). The fixture is a small H.264 MP4.
+- **Retagging a clip** (`add.html?edit=`). It isn't in the MVP slice. Deleting is covered.
+- **Search (Story 9) and profile (Story 10)**: Should-band, not in the MVP slice.
+- **Phone browsers.** Tests run in desktop Chrome at a phone-sized screen, not Safari on iOS.
