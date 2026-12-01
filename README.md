@@ -14,7 +14,7 @@ Sign in, upload a clip you filmed and tag it to a song, then open any song at a 
 - Python 3, to serve the app. Check with `python3 --version`.
 - Node.js 22 or newer, to write the config file and run the tests. Check with `node --version`.
 - Google Chrome (the tests drive it; the app also works in Safari and Firefox).
-- A free Supabase account (supabase.com) with one new, empty project.
+- A free Supabase account (supabase.com) with one new, empty project. **Grading?** You don't need one: see step 3.
 
 **2. Get the code and install**
 ```
@@ -24,6 +24,10 @@ cd postset---capstone
 There's no install step: no `npm install`, no packages. The app is plain HTML, CSS and JavaScript, and the Supabase library loads from a CDN.
 
 **3. Set up the database (once per Supabase project)**
+
+**Grading? Skip this step.** My Blackboard submission has the two values for my own Supabase project, which already has the database, my three real shows and the clips I filmed. Use them in step 4. (They're not in this repo on purpose; why: [docs/decisions/0008-grader-uses-my-live-project.md](docs/decisions/0008-grader-uses-my-live-project.md).)
+
+Everyone else, set up your own project:
 1. In the Supabase dashboard, open your project → **SQL Editor** → **New query**.
 2. Paste all of `supabase/schema.sql` and press **Run**. It's safe to run again.
 3. **Table Editor**: `shows` should list three shows (ANOTR twice, and Luke Dean & Max Dean). `setlist_songs` starts empty: each show's setlist grows as clips are tagged.
@@ -33,7 +37,7 @@ There's no install step: no `npm install`, no packages. The app is plain HTML, C
 ```
 cp .env.example .env
 ```
-Open `.env` (on a Mac: `open -e .env`) and replace both placeholders. Both values are in the Supabase dashboard under **Project Settings → Data API** and **Project Settings → API Keys**, or behind the **Connect** button at the top.
+Open `.env` (on a Mac: `open -e .env`) and replace both placeholders. **Grading:** use the two values from my Blackboard submission. With your own project, both values are in the Supabase dashboard under **Project Settings → Data API** and **Project Settings → API Keys**, or behind the **Connect** button at the top.
 
 | Variable | Use | Not this |
 |---|---|---|
@@ -58,7 +62,8 @@ python3 scripts/serve.py
 Open **http://localhost:8000**. Leave that terminal open while you use the app; Ctrl+C stops it. (This is Python's built-in file server, set to stop the browser from showing old copies of pages after a change.)
 
 **6. Try it**
-The three shows come from step 3; songs and clips start empty, and you add them by uploading.
+- **Grading (my project):** you'll see my real shows and clips. After step 1 below, open a show from the **Shows** tab, then any song, to watch every angle uploaded to it.
+- **Your own project:** the three shows come from step 3; songs and clips start empty, and you add them by uploading.
 1. On the sign-in page choose **Create an account**: any email and a password of at least 6 characters (no real inbox needed if Confirm email is off). That's your test account.
 2. Tap **+** in the tab bar → **From your camera roll** → pick a video under 50 MB. No video handy? Use the 2-second sample in this repo, `tests/fixtures/clip.mp4`. Pick the show, then **Next: tag it**. Pick a song, type a new one (try "Pump up the jam"), or choose **Don't know it yet**, and press **Upload clip**.
 3. Press **Watch it**: your clip plays on that song's page.
