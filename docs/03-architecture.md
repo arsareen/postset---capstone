@@ -162,6 +162,7 @@ What the build does differently from this plan, each with a decision record sayi
 | Creating a show; the show's creator reorders the setlist (§5, §6, §11) | Shows come from `schema.sql`; setlist order is the order songs were first tagged | [0005](decisions/0005-shows-from-schema.md) |
 | No testing plan | `node tests/run.mjs`: real screens in Chrome against a fake Supabase, no packages | [0006](decisions/0006-tests-with-a-fake-supabase.md) |
 | Song matching only (0002) | Plus the "ID" tag for unknown tracks, and a trigger that removes a song when its last clip leaves | [0007](decisions/0007-id-tag-and-empty-songs.md) |
+| A clean clone needs a new Supabase project (§6) | For grading, the clone uses my live project (values in the Blackboard submission, never in the repo), so the real clips are there. A new project still works for anyone else | [0008](decisions/0008-grader-uses-my-live-project.md) |
 
 Everything else in §5 to §8 (the three tables, the access rules, `add_song`, the private `clips` bucket, signed links, Stories 1 and 6 traced as above) is built as described.
 
