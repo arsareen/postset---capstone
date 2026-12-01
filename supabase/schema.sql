@@ -177,6 +177,18 @@ delete from public.setlist_songs s
  where s.created_by is not null
    and not exists (select 1 from public.clips c where c.song_id = s.id);
 
+-- ---------- table access ----------
+-- The policies above decide which rows a signed-in user gets, but only once
+-- they can use the table at all. Older Supabase projects let them in
+-- automatically; new ones may not, and then every screen says "Couldn't load
+-- this" (error 42501, permission denied for table). So grant it here: exactly
+-- what the policies allow, to signed-in users only. Songs are added only
+-- through add_song, so setlist_songs is read-only. Signed out still gets nothing.
+grant usage on schema public to authenticated;
+grant select, insert, update on public.shows to authenticated;
+grant select on public.setlist_songs to authenticated;
+grant select, insert, update, delete on public.clips to authenticated;
+
 -- ---------- video storage ----------
 -- Private bucket, 50 MB per file: videos and their JPEG still frames. Files
 -- live in a folder named after the uploader's user id, and only they can add
