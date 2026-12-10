@@ -2,24 +2,9 @@
 // As a viewer, I want to see every angle anyone captured of a song, so I can
 // pick the best view instead of settling for one shaky clip.
 import { expect } from './run.mjs';
+import { maya, jon, viewer, show, pumpUpTheJam, relaxMyEyes, clip, songPage } from './data.mjs';
 
-const maya = { id: 'u-maya', email: 'maya@test.dev', password: 'secret123' };
-const jon = { id: 'u-jon', email: 'jon@test.dev', password: 'secret123' };
-const viewer = { id: 'u-viewer', email: 'viewer@test.dev', password: 'secret123' };
-
-const show = { id: 1, slug: 'anotr-pacha-nyc', artist: 'ANOTR', venue: 'Pacha NYC', date_local: '2026-10-10', cover: null };
-const pumpUpTheJam = { id: 10, show_id: 1, title: 'Pump up the jam', normalized_title: 'pump up the jam', position: 1, created_by: null };
-const otherSong = { id: 11, show_id: 1, title: 'Relax My Eyes', normalized_title: 'relax my eyes', position: 2, created_by: null };
-
-function clip(id, user, song, recordedAt) {
-  return {
-    id, show_id: 1, song_id: song.id, filename: `${id}.mp4`,
-    storage_path: `${user.id}/${id}.mp4`, thumb_path: `${user.id}/${id}.jpg`,
-    duration_s: 2, recorded_at: recordedAt, uploaded_by: user.id, created_at: recordedAt,
-  };
-}
-
-const SONG_PAGE = 'song.html?show=anotr-pacha-nyc&song=pump%20up%20the%20jam';
+const SONG_PAGE = songPage(pumpUpTheJam);
 
 export default {
   // AC1: Given multiple people uploaded clips of the same song, when I open
@@ -28,12 +13,12 @@ export default {
     await t.seed({
       users: [maya, jon, viewer],
       shows: [show],
-      setlist_songs: [pumpUpTheJam, otherSong],
+      setlist_songs: [pumpUpTheJam, relaxMyEyes],
       clips: [
         clip('maya-1', maya, pumpUpTheJam, '2026-10-11T01:10:00Z'),
         clip('jon-1', jon, pumpUpTheJam, '2026-10-11T01:11:00Z'),
         clip('maya-2', maya, pumpUpTheJam, '2026-10-11T01:12:00Z'),
-        clip('jon-other', jon, otherSong, '2026-10-11T01:20:00Z'), // a different song: must not show up
+        clip('jon-other', jon, relaxMyEyes, '2026-10-11T01:20:00Z'), // a different song: must not show up
       ],
       signedInAs: viewer.id,
     });
@@ -63,12 +48,12 @@ export default {
     await t.seed({
       users: [maya, jon, viewer],
       shows: [show],
-      setlist_songs: [pumpUpTheJam, otherSong],
+      setlist_songs: [pumpUpTheJam, relaxMyEyes],
       clips: [
         clip('maya-1', maya, pumpUpTheJam, '2026-10-11T01:10:00Z'),
         clip('jon-1', jon, pumpUpTheJam, '2026-10-11T01:11:00Z'),
         clip('maya-2', maya, pumpUpTheJam, '2026-10-11T01:12:00Z'),
-        clip('jon-other', jon, otherSong, '2026-10-11T01:20:00Z'),
+        clip('jon-other', jon, relaxMyEyes, '2026-10-11T01:20:00Z'),
       ],
       signedInAs: viewer.id,
     });
