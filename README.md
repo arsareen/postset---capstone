@@ -92,9 +92,9 @@ Tests live in `tests/*.test.mjs`, one file per story plus the full upload loop. 
 ## What's in here
 
 - `src/`: the app. Every screen needs sign-in (`signin.html`).
-  - `index.html` Shows · `event.html` one show's setlist · `song.html` every angle of a song · `add.html` add or retag a clip · `search.html` · `profile.html`
-  - `clips-store.js`: the only code that reads or writes the database. `app.js`: helpers every screen shares.
-- `supabase/schema.sql`: tables, access rules, the `add_song` function and the video bucket.
+  - `index.html` Shows · `event.html` one show's setlist · `song.html` every angle of a song · `add.html` add or retag a clip · `search.html` · `profile.html` · `clips.html` only sends you to Shows, so links in the D08 and D09 notes (`docs/features/`) still work
+  - `clips-store.js`: the only code that reads or writes the database (sign-in, in `signin.js` and `supabase-client.js`, is the one exception). `app.js`: helpers every screen shares.
+- `supabase/schema.sql`: tables, access rules, the `add_song` function, the trigger that removes a song with no clips, the table grants, the video bucket and the three shows.
 - `tests/`: `run.mjs` (the test runner), `fake-supabase.js`, `fixtures/` (a 2-second video and a still), and the `*.test.mjs` files.
 - `scripts/`: `write-config.mjs` (`.env` → `src/config.js`) and `serve.py` (local server).
 - `docs/design/prototype/`: the Lab 4 clickable prototype these screens were built from, with its sample data.
