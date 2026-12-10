@@ -180,12 +180,15 @@
         });
     },
 
+    // One clip, or null if there's no such clip. A failed request (offline, a
+    // paused project) rejects instead, so the screen says it couldn't load
+    // rather than that the clip was deleted.
     get: function (id) {
       return db.from('clips').select(CLIP_COLS + ', setlist_songs(title, normalized_title)').eq('id', id).maybeSingle()
         .then(function (r) {
-          if (r.error || !r.data) return null;
-          return toClip(r.data, r.data.setlist_songs);
-        }, function () { return null; });
+          var row = must(r);
+          return row ? toClip(row, row.setlist_songs) : null;
+        });
     },
 
     // Temporary links (one hour) to files in the private bucket, for many at

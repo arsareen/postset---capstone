@@ -53,6 +53,18 @@ export default {
     expect(t.errors).toEqual([]);
   },
 
+  // If the clip can't be fetched (offline, a paused project), Retag must say it
+  // couldn't load, not that the clip may have been deleted.
+  'Retag: when the clip can’t be loaded, it says so instead of saying the clip may be deleted': async (t) => {
+    await t.seed({
+      users: [maya], shows: [show], setlist_songs: [pumpUpTheJam],
+      clips: [clip('maya-1', maya, pumpUpTheJam, '2026-10-11T01:10:00Z')], down: ['clips'], signedInAs: maya.id,
+    });
+    await t.open('add.html?edit=maya-1');
+    await t.waitForText('Couldn’t load this', 'main');
+    expect(await t.text('main')).notToContain('may have been deleted');
+  },
+
   'Story 9: search finds a song and a show, says when nothing matches, and opens the song': async (t) => {
     await t.seed({ users: [maya, viewer], shows: [show], setlist_songs: [pumpUpTheJam], clips: [clip('maya-1', maya, pumpUpTheJam, '2026-10-11T01:10:00Z')], signedInAs: viewer.id });
     await t.open('search.html');

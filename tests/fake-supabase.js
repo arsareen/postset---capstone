@@ -62,6 +62,7 @@
   Query.prototype.run = function () {
     var self = this, t = this.table, me = uid();
     if (!db[t]) return err('relation "public.' + t + '" does not exist', '42P01');
+    if ((db.down || []).indexOf(t) >= 0) return err('TypeError: Failed to fetch'); // seeded `down`: this table can't be reached
     if (!me) return this.op === 'select' ? ok(this.one ? null : []) : err('new row violates row-level security policy', '42501');
     db.log.push({ table: t, op: this.op });
 
