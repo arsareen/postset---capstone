@@ -89,4 +89,20 @@ export default {
     expect(await t.text('.empty-box')).toContain('isn’t on this setlist');
     expect(t.errors).toEqual([]);
   },
+
+  // Edge case: the clip's row is there but its video can't be reached (the file
+  // is gone, or Supabase didn't answer), so there is no link to play.
+  'Story 1 edge: a clip whose video can’t be reached says so, instead of blaming the browser': async (t) => {
+    const c = clip('maya-1', maya, pumpUpTheJam, '2026-10-11T01:10:00Z');
+    await t.seed({
+      users: [maya, viewer], shows: [show], setlist_songs: [pumpUpTheJam],
+      clips: [c], missing: [c.storage_path], signedInAs: viewer.id,
+    });
+    await t.open(songPage(pumpUpTheJam));
+
+    await t.waitForText('Couldn’t load this video', '#badge');
+    expect((await t.text('#badge')).includes('can’t play in this browser')).toBe(false);
+    expect(await t.js(() => document.getElementById('video').getAttribute('src'))).toBe(null);
+    expect(t.errors).toEqual([]);
+  },
 };

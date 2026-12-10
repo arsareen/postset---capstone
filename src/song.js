@@ -84,8 +84,7 @@
     video.addEventListener('play', function () { pausedMark.hidden = true; });
     video.addEventListener('pause', function () { pausedMark.hidden = false; });
     video.addEventListener('error', function () {
-      var line = badge.querySelector('.mono');
-      if (line) line.textContent = 'This video can’t play in this browser';
+      if (video.getAttribute('src')) badgeLine('This video can’t play in this browser', badge);
     });
     document.getElementById('tap').addEventListener('click', function () {
       if (video.paused) video.play(); else video.pause();
@@ -134,6 +133,12 @@
           '<span class="mono">Angle ' + (i + 1) + '</span><span class="mono">' + (c.mine ? 'Yours' : esc(PS.clock(c.recordedAt || c.createdAt))) + '</span></a>';
       }).join('') +
       '<a href="' + addLink() + '"><div class="add">+</div><span class="mono">Add yours</span></a></div>';
+  }
+
+  // Replace the badge's second line (filming time) with a problem.
+  function badgeLine(text, el) {
+    var line = (el || document.getElementById('badge')).querySelector('.mono');
+    if (line) line.textContent = text;
   }
 
   function drawBadge() {
@@ -199,6 +204,13 @@
     drawAngles();
     store.urls([next.path]).then(function (u) {
       if (playing !== next) return;
+      if (!u[next.path]) {
+        // No link: the file is gone or PostSet couldn't be reached.
+        video.removeAttribute('src');
+        video.load();
+        badgeLine('Couldn’t load this video. Check your connection and refresh.');
+        return;
+      }
       video.muted = muted;
       video.src = u[next.path];
       var p = video.play();

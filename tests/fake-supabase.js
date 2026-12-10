@@ -7,7 +7,8 @@
 //   - only the uploader can change or delete a clip (updates/deletes on other rows affect nothing)
 //   - a user-added song is removed when its last clip leaves it
 //   - signed out, every table reads as empty
-// Uploaded files aren't kept; signed URLs point at small fixture files.
+// Uploaded files aren't kept; signed URLs point at small fixture files. A path
+// listed in a seeded `missing` array gets no link, like a file that's gone.
 
 (function () {
   var KEY = '__postset_fake_db';
@@ -152,7 +153,9 @@
       },
       createSignedUrls: function (paths) {
         if (!uid()) return err('not authenticated');
+        var gone = db.missing || [];
         return ok(paths.map(function (p) {
+          if (gone.indexOf(p) >= 0) return { path: p, error: 'Object not found', signedUrl: null };
           return { path: p, error: null, signedUrl: '/__fixtures/' + (/\.jpg$/.test(p) ? 'thumb.jpg' : 'clip.mp4') + '?p=' + encodeURIComponent(p) };
         }));
       },
