@@ -18,4 +18,9 @@
 
 **What I'm giving up.** If the clip row fails after `add_song` has just created a new song, the files are removed but the empty song stays on the setlist. The empty-song trigger (0007) only runs when a clip leaves a song, and this song never had one. I know of this gap and haven't fixed it. A table added later also needs its own grant, or the app breaks the same way; CLAUDE.md now says so.
 
+The final code review (Dec 10) found three more gaps of the same kind. Each needs two things to happen at almost the same moment, and fixing them properly means doing several steps in one database call:
+- **Retag:** `add_song` runs before the clip is moved. If the move then fails (say, the clip was deleted in another tab), a song `add_song` just created stays on the setlist with no clips.
+- **Two new songs at once:** `add_song` gives a new song the next position without locking the show. Two people adding different songs to one show in the same instant can get the same position, and their order on the setlist can swap between page loads.
+- **A song emptied mid-upload:** `add_song` can return a song that someone else empties, and the trigger removes, before the new clip row is saved. The upload then fails with a foreign-key error and its files are removed, so the user has to upload again.
+
 **What would change my mind.** A server, where one request could create the song and the clip together or not at all. That is out of scope this semester (0001).
