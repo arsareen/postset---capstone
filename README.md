@@ -11,12 +11,14 @@ Sign in, upload a clip you filmed and tag it to a song, then open any song at a 
 **What it is.** PostSet is for people who go to concerts and festivals: everyone uploads the songs they filmed, tagged to the song, so anyone who was there can open a song and watch every angle, including songs they never filmed themselves.
 
 **1. You need**
-- Python 3, to serve the app. Check with `python3 --version`.
+- Python 3, to serve the app. Check with `python3 --version` (on Windows: `python --version` or `py --version`).
 - Node.js 22 or newer, to write the config file and run the tests. Check with `node --version`.
 - Google Chrome (the tests drive it; the app also works in Safari and Firefox).
 - A free Supabase account (supabase.com) with one new, empty project. **Grading?** You don't need one: see step 3.
 
 **2. Get the code and install**
+
+The commands below are for a Mac or Linux terminal. On Windows, use PowerShell; each step says what to type differently.
 ```
 git clone https://github.com/arsareen/postset---capstone.git
 cd postset---capstone
@@ -37,7 +39,9 @@ Everyone else, set up your own project:
 ```
 cp .env.example .env
 ```
-Open `.env` (on a Mac: `open -e .env`) and replace both placeholders. **Grading:** use the two values from my Blackboard submission. With your own project, both values are in the Supabase dashboard under **Project Settings → Data API** and **Project Settings → API Keys**, or behind the **Connect** button at the top.
+(Windows: the same in PowerShell, or `copy .env.example .env` in Command Prompt.)
+
+Open `.env` (on a Mac: `open -e .env`; on Windows: `notepad .env`) and replace both placeholders. **Grading:** use the two values from my Blackboard submission. With your own project, both values are in the Supabase dashboard under **Project Settings → Data API** and **Project Settings → API Keys**, or behind the **Connect** button at the top.
 
 | Variable | Use | Not this |
 |---|---|---|
@@ -59,12 +63,14 @@ It should print `Wrote src/config.js`; if a value is the wrong kind, it says whi
 ```
 python3 scripts/serve.py
 ```
-Open **http://localhost:8000**. Leave that terminal open while you use the app; Ctrl+C stops it. (This is Python's built-in file server, set to stop the browser from showing old copies of pages after a change.)
+On Windows: `python scripts/serve.py` (or `py scripts/serve.py`).
+
+Open **http://localhost:8000**. Leave that terminal open while you use the app; Ctrl+C stops it. If port 8000 is already in use, add another port number, for example `python3 scripts/serve.py 8001`, and open http://localhost:8001 instead. (This is Python's built-in file server, set to stop the browser from showing old copies of pages after a change.)
 
 **6. Try it**
 - **Grading (my project):** you'll see my real shows and clips. After step 1 below, open a show from the **Shows** tab, then any song, to watch every angle uploaded to it.
 - **Your own project:** the three shows come from step 3; songs and clips start empty, and you add them by uploading.
-1. On the sign-in page choose **Create an account**: any email and a password of at least 6 characters (no real inbox needed if Confirm email is off). That's your test account.
+1. On the sign-in page choose **Create an account**: any email and a password of at least 6 characters. Confirm email is off on my project, so no real inbox is needed and you're signed in straight away (on your own project, see step 3.4). That's your test account.
 2. Tap **+** in the tab bar → **From your camera roll** → pick a video under 50 MB. No video handy? Use the 2-second sample in this repo, `tests/fixtures/clip.mp4`. Pick the show, then **Next: tag it**. Pick a song, type a new one (try "Pump up the jam"), or choose **Don't know it yet**, and press **Upload clip**.
 3. Press **Watch it**: your clip plays on that song's page.
 4. To see several angles: sign out (Profile tab), create a second account, and upload another clip to the same song. Both angles now show on that song, for either account. Open the show from the **Shows** tab to see its setlist.
@@ -84,7 +90,8 @@ node tests/run.mjs
 There's nothing more to install, and you don't need `.env` or a Supabase project: the tests replace Supabase with a fake (`tests/fake-supabase.js`) that keeps a small database in the browser and follows the same rules as `supabase/schema.sql`. Each test starts with an empty database and a fresh browser.
 
 - `node tests/run.mjs upload` runs only the tests whose name contains "upload".
-- `SHOW=1 node tests/run.mjs` opens a visible Chrome window so you can watch.
+- `SHOW=1 node tests/run.mjs` opens a visible Chrome window so you can watch. (Windows PowerShell: `$env:SHOW=1; node tests/run.mjs`.)
+- The tests look for Chrome in its usual place on a Mac, Windows or Linux. If they say Chrome wasn't found, give its path: `CHROME="/path/to/chrome" node tests/run.mjs` (PowerShell: `$env:CHROME="C:\path\to\chrome.exe"; node tests/run.mjs`).
 - A failing test saves a screenshot to `tests/screenshots/`.
 
 Tests live in `tests/*.test.mjs`, one file per story plus the full upload loop. `docs/test-plan.md` lists each acceptance criterion beside the test that covers it, and what the tests don't cover.
