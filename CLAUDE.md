@@ -14,7 +14,7 @@ A festival and show regular in their early twenties, on their phone. They film a
 
 ## How the app is built
 - Plain HTML, CSS and JavaScript in `src/`, one file per screen. No framework, no build step, no npm. Supabase (sign-in, Postgres, Storage) loads from a CDN pinned to 2.45.4.
-- Only `src/clips-store.js` talks to the database. Screens call ClipsStore, never `db` directly.
+- Only `src/clips-store.js` reads or writes data. Screens call ClipsStore, never `db.from` or `db.storage` directly. Sign-in is the one exception: `signin.js` and `supabase-client.js` call `db.auth`.
 - Database rules live in `supabase/schema.sql`, in the database, not in the screens: song matching and the ID tag in `add_song`, owner-only changes, and the empty-song trigger. Keep `tests/fake-supabase.js` matching it when it changes.
 - Every table in `schema.sql` gets a GRANT to `authenticated` next to its policies. A new Supabase project doesn't open tables to the app on its own, and the fake can't catch a missing grant.
 - When you change a file in `src/`, bump its `?v=` tag in the HTML, or the browser shows the old copy.
