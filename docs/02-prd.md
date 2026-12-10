@@ -63,7 +63,7 @@ Priority bands: Must (in the MVP), Should (built if time allows), Could (later).
 As a viewer, I want to open any song from a show I attended and watch it even if I never recorded it myself, so I don't have to hunt through scattered social posts hoping a stranger caught it.
 
 - Given a song was performed and at least one clip exists for it, when I open that song's page, then I can watch a clip of it.
-- Given no one has uploaded a clip of a song yet, when I open that song's page, then I see a clear "no clips yet" state rather than an error or blank screen.
+- Given a song has no clips left (its last clip was retagged or deleted, so it left the setlist), when I open an old link to that song's page, then I see a clear "isn't on this setlist" message with a way back to the setlist, rather than an error or blank screen. *(Reworded Dec 10: the setlist grows from uploads, so a song with no clips is never on it. See the backlog, Story 1.)*
 
 **Story 6. See every angle.**
 As a viewer, I want to see every angle anyone captured of a song, so I can pick the best view instead of settling for one shaky clip.
