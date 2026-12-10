@@ -207,6 +207,20 @@ export default {
     expect(await t.text('[data-title="Relax My Eyes"] .n')).toBe('02');
   },
 
+  // If an earlier try saved the still frame but not the row, the file is
+  // already there; the next play uses it instead of failing for good.
+  'Your clip gets its still frame even if an earlier try left the file without saving the row': async (t) => {
+    const c = { ...clip('maya-1', maya, pumpUpTheJam, '2026-10-11T01:10:00Z'), thumb_path: null };
+    await t.seed({
+      users: [maya], shows: [show], setlist_songs: [pumpUpTheJam], clips: [c],
+      storage: [{ path: 'u-maya/maya-1.jpg', size: 100, type: 'image/jpeg' }], signedInAs: maya.id,
+    });
+    await t.open(songPage(pumpUpTheJam));
+    await t.waitFor(() => window.__fakeDb().clips[0].thumb_path, { what: 'the still frame to be saved' });
+    expect((await t.db()).clips[0].thumb_path).toBe('u-maya/maya-1.jpg');
+    expect(t.errors).toEqual([]);
+  },
+
   // A clip uploaded before still frames existed gets one the first time its
   // uploader plays it. Storage only adds files, so this must not be an overwrite.
   'Your clip with no still frame gets one when you play it': async (t) => {

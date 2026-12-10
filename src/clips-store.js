@@ -282,9 +282,18 @@
       // A new file, never an overwrite: storage lets you add files to your
       // folder but has no rule for replacing one (schema.sql).
       return db.storage.from('clips').upload(thumbPath, blob, { contentType: 'image/jpeg', upsert: false })
-        .then(must)
+        .then(function (r) {
+          // Already there from an earlier try whose row update didn't finish:
+          // use that file, or this clip would never get its frame.
+          var e = r.error;
+          if (e && !/already exists/i.test(e.message || '') && String(e.statusCode) !== '409') throw e;
+        })
         .then(function () { return db.from('clips').update({ thumb_path: thumbPath }).eq('id', clip.id).select('id'); })
-        .then(function (r) { must(r); clip.thumb = thumbPath; return thumbPath; })
+        .then(function (r) {
+          if (!must(r).length) return null; // the clip is gone, or isn't yours
+          clip.thumb = thumbPath;
+          return thumbPath;
+        })
         .catch(function () { return null; });
     },
 
