@@ -161,9 +161,6 @@
           return { path: p, error: null, signedUrl: '/__fixtures/' + (/\.jpg$/.test(p) ? 'thumb.jpg' : 'clip.mp4') + '?p=' + encodeURIComponent(p) };
         }));
       },
-      createSignedUrl: function (p) {
-        return this.createSignedUrls([p]).then(function (r) { return r.error ? r : { data: { signedUrl: r.data[0].signedUrl }, error: null }; });
-      },
     };
   }
 

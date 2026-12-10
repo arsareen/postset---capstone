@@ -132,6 +132,6 @@
 
   window.PS = {
     esc: esc, link: link, showDate: showDate, clock: clock, dur: dur, plural: plural, stats: stats,
-    icons: ICONS, tabbar: tabbar, fatal: fatal, boot: boot, grabFrame: grabFrame, bg: bg, cssUrl: cssUrl,
+    icons: ICONS, fatal: fatal, boot: boot, grabFrame: grabFrame, bg: bg, cssUrl: cssUrl,
   };
 })();

@@ -124,7 +124,6 @@
     findShow: findShow,
     checkFile: checkFile,
     shows: function () { return shows; },
-    userId: function () { return userId; },
 
     // Loads the signed-in user and the list of shows, newest first. Call once, first.
     ready: function (user) {
