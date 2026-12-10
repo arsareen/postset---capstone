@@ -116,6 +116,8 @@
 
 **Changed (Nov 29): cut down.** Built: Profile shows the account you're signed in as, how many clips and shows you've filmed, and your clips newest first, each opening its song; plus Add a clip and Sign out. Cut for now: display name, handle, photo, city, bio and favorite artists (criteria 1 to 3). **Why:** sign-in moved to Supabase accounts, and none of those fields are needed for the MVP loop of upload, tag and watch. They move to Later.
 
+**Changed (Dec 10): criterion 4 cut too.** Profile counts the shows you've filmed but doesn't list them to open. Each of your clips opens its song, and every show is one tap away on the Shows tab, so a second list of shows adds nothing for the MVP. It moves to Later with the rest. Found Dec 10 while checking the app against this backlog: this criterion had no status.
+
 ---
 
 **Story 11.** As a show-goer, I want to upload a clip from my phone and tag it to the song it is, so it lands on that song's page for everyone who was there.
@@ -158,7 +160,7 @@ A ticked criterion (`[x]`) is built and covered by an automated test in `tests/`
 | 7. Browse by setlist | Must | Built. All three criteria tested. Reworded and extended on Nov 29. See Story 7. |
 | 8. A better angle than mine | Could | Built, as part of Story 6: your clip sits in the same angle strip as everyone else's. The "only my angle" criterion is tested. |
 | 9. Search songs and events | Should | Built. All three criteria tested. |
-| 10. Profile | Should | Cut down on Nov 29 to your account, your clips and sign out. See Story 10. Its clip, show and song counts are tested (Dec 10); the rest is checked by hand. |
+| 10. Profile | Should | Cut down on Nov 29 to your account, your clips and sign out, and criterion 4 cut on Dec 10. See Story 10. Its clip, show and song counts are tested (Dec 10); the rest is checked by hand. |
 | 11. Upload and tag a clip | Must | Built. All four criteria tested, including the full upload flow from two accounts. Added Nov 29. |
 
 ## Screen expectations (written before prototyping)
@@ -173,5 +175,5 @@ Story 4 is in the Won't band so it sits out.
 ## Screens added during the build
 
 - Search. Story 9. One box for shows and songs, narrowing as you type.
-- Profile. Story 10. Who you're signed in as, your clips and the shows you filmed, and sign out. (The editable name, handle, photo, city, bio and favorite artists were cut on Nov 29. See Story 10.)
+- Profile. Story 10. Who you're signed in as, how many clips, shows and songs you've filmed, your clips (each opens its song), and sign out. (The editable name, handle, photo, city, bio and favorite artists were cut on Nov 29. See Story 10.)
 - Tab bar on every screen: Shows, Search, Record, Add, Profile.
