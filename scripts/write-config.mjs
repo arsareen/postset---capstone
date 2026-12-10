@@ -33,7 +33,14 @@ if (missing.length) {
   console.error('Fill in ' + missing.join(' and ') + ' in .env first (see .env.example).');
   process.exit(1);
 }
-if (/service_role|^sb_secret_/.test(env.SUPABASE_ANON_KEY)) {
+// A legacy key is a JWT (eyJ…): its middle part names its role, and the
+// service_role one skips every access rule, so it must never reach the browser.
+function jwtRole(key) {
+  const part = key.split('.')[1];
+  if (!/^eyJ/.test(key) || !part) return '';
+  try { return JSON.parse(Buffer.from(part, 'base64url').toString('utf8')).role || ''; } catch { return ''; }
+}
+if (/service_role|^sb_secret_/.test(env.SUPABASE_ANON_KEY) || jwtRole(env.SUPABASE_ANON_KEY) === 'service_role') {
   console.error('SUPABASE_ANON_KEY looks like a secret key. Use the anon / publishable key instead.');
   process.exit(1);
 }
