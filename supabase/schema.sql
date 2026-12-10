@@ -153,7 +153,8 @@ create policy "Uploaders delete their own clips"
 -- A song a user added exists only because a clip was tagged to it. When the
 -- last clip leaves it (retagged to another song, or deleted), the song goes
 -- too, so mistyped titles and old ID tags don't stay on the setlist with 0.
--- Songs with no creator (a setlist entered up front) always stay.
+-- Songs with no creator (a setlist typed into this file ahead of time; none
+-- are today, decision 0005) always stay.
 create or replace function public.drop_song_if_empty()
 returns trigger
 language plpgsql security definer set search_path = public as $$

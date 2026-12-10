@@ -224,8 +224,8 @@
       var song;
       var uploaded = false;
 
-      // Files first: a song only joins the setlist (for good; nobody can
-      // remove setlist songs) once its video is safely stored.
+      // Files first: a song only joins the setlist once its video is safely
+      // stored (decision 0009).
       return bucket.upload(path, file, { contentType: file.type || 'video/mp4', upsert: false }).then(must)
         .then(function () {
           uploaded = true;

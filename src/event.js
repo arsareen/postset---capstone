@@ -1,5 +1,6 @@
 // Show: one night's setlist in order (Story 7), how much of it was filmed,
-// and each song's angles. Songs nobody filmed stay on the list, empty.
+// and each song's angles. A song leaves with its last clip (decision 0007),
+// so only a song with no creator could sit here with 0 clips.
 
 (function () {
   var store = window.ClipsStore;
