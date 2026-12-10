@@ -16,14 +16,21 @@ A festival and show regular in their early twenties, on their phone. They film a
 - Plain HTML, CSS and JavaScript in `src/`, one file per screen. No framework, no build step, no npm. Supabase (sign-in, Postgres, Storage) loads from a CDN pinned to 2.45.4.
 - Only `src/clips-store.js` talks to the database. Screens call ClipsStore, never `db` directly.
 - Database rules live in `supabase/schema.sql`, in the database, not in the screens: song matching and the ID tag in `add_song`, owner-only changes, and the empty-song trigger. Keep `tests/fake-supabase.js` matching it when it changes.
+- Every table in `schema.sql` gets a GRANT to `authenticated` next to its policies. A new Supabase project doesn't open tables to the app on its own, and the fake can't catch a missing grant.
 - When you change a file in `src/`, bump its `?v=` tag in the HTML, or the browser shows the old copy.
 
 ## Rules
 - Song tagging is manual. Do not build audio fingerprinting or automatic matching. An unknown track is tagged "ID".
 - Do not add dependencies without telling me why.
 - Never print `.env` values; check variable names only. I run SQL against the live Supabase project myself: give me the SQL and tell me where to paste it.
+- The grader uses my live Supabase project (decision 0008). Its URL and key go only in my Blackboard submission, never in the repo.
 - Tests: `node tests/run.mjs` must pass before every commit. A new feature gets its tests written from its acceptance criteria first, and each test is proven by breaking the feature on purpose and reverting. `docs/test-plan.md` maps every MVP criterion to its test.
 - A change to the requirements gets its own commit to `docs/backlog.md`, with the reason. A change to the architecture gets a record in `docs/decisions/`.
+
+## Mistakes we've hit
+- "Couldn't load this" on every screen: check for a missing GRANT (D12, 953fcf0) or a paused project before changing any code.
+- The free Supabase project pauses after about a week with no use, and its address stops resolving. I restore it from the dashboard.
+- The tests start Chrome, so they need Node 22 or newer and have to run outside the sandbox.
 
 ## Working with me
 - Commits: one change per commit. Propose a ready-to-commit message in the imperative ("Add …", "Change …") that includes the why, and I'll approve or edit it. Never squash or force-push.
