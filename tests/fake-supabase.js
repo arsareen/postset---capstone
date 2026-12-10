@@ -7,6 +7,8 @@
 //   - only the uploader can change or delete a clip (updates/deletes on other rows affect nothing)
 //   - a user-added song is removed when its last clip leaves it
 //   - signed out, every table reads as empty
+//   - storage adds files but never overwrites one (schema.sql has no UPDATE policy
+//     on storage, and an upsert needs it)
 // Uploaded files aren't kept; signed URLs point at small fixture files. A path
 // listed in a seeded `missing` array gets no link, like a file that's gone.
 
@@ -140,8 +142,8 @@
         var me = uid();
         if (!me || path.split('/')[0] !== me) return err('new row violates row-level security policy', '42501');
         if (file && file.size > 50 * 1024 * 1024) return err('The object exceeded the maximum allowed size', '413');
-        if (!(opts && opts.upsert) && db.storage.some(function (o) { return o.path === path; })) return err('The resource already exists', '409');
-        db.storage = db.storage.filter(function (o) { return o.path !== path; });
+        if (opts && opts.upsert) return err('new row violates row-level security policy', '42501');
+        if (db.storage.some(function (o) { return o.path === path; })) return err('The resource already exists', '409');
         db.storage.push({ path: path, size: file ? file.size : 0, type: opts && opts.contentType });
         save();
         return ok({ path: path });

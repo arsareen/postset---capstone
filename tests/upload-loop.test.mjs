@@ -107,4 +107,17 @@ export default {
     expect(db.setlist_songs.length).toBe(0);
     expect(t.errors).toEqual([]);
   },
+
+  // A clip uploaded before still frames existed gets one the first time its
+  // uploader plays it. Storage only adds files, so this must not be an overwrite.
+  'Your clip with no still frame gets one when you play it': async (t) => {
+    const c = { ...clip('maya-1', maya, pumpUpTheJam, '2026-10-11T01:10:00Z'), thumb_path: null };
+    await t.seed({ users: [maya], shows: [show], setlist_songs: [pumpUpTheJam], clips: [c], signedInAs: maya.id });
+    await t.open(songPage(pumpUpTheJam));
+    await t.waitFor(() => window.__fakeDb().clips[0].thumb_path, { what: 'the still frame to be saved' });
+    const db = await t.db();
+    expect(db.clips[0].thumb_path).toBe('u-maya/maya-1.jpg');
+    expect(db.storage.map((o) => o.path)).toEqual(['u-maya/maya-1.jpg']);
+    expect(t.errors).toEqual([]);
+  },
 };

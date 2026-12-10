@@ -273,7 +273,9 @@
     saveThumb: function (clip, blob) {
       if (!clip.mine || clip.thumb || !blob) return Promise.resolve(null);
       var thumbPath = clip.path.replace(/\.[^./]+$/, '') + '.jpg';
-      return db.storage.from('clips').upload(thumbPath, blob, { contentType: 'image/jpeg', upsert: true })
+      // A new file, never an overwrite: storage lets you add files to your
+      // folder but has no rule for replacing one (schema.sql).
+      return db.storage.from('clips').upload(thumbPath, blob, { contentType: 'image/jpeg', upsert: false })
         .then(must)
         .then(function () { return db.from('clips').update({ thumb_path: thumbPath }).eq('id', clip.id).select('id'); })
         .then(function (r) { must(r); clip.thumb = thumbPath; return thumbPath; })
