@@ -136,7 +136,7 @@ Derived from the Must stories. Written so a builder can act on them without gues
 
 - **Biggest risk, cold start.** The promise (watch any song from any angle) only holds if a crowd contributes, not a handful of people. If enough attendees at the same show don't upload, coverage isn't real. This is the core risk.
 - **Willingness to share.** People may keep clips to themselves rather than add them to a shared pool.
-- **Song names typed differently.** ~~Because song names are typed freely, slight spelling differences could split one song into two pages.~~ Handled by decision 0002 (Oct 22, built Nov 11): titles are picked from the show's setlist or matched on a cleaned-up key in the database (decision 0002). What's left: "deadmau5 - Strobe" with the artist typed first still makes a second page.
+- **Song names typed differently.** ~~Because song names are typed freely, slight spelling differences could split one song into two pages.~~ Handled by decision 0002 (Oct 22, built Nov 11): titles are picked from the show's setlist or matched on a cleaned-up key in the database (decision 0002). What's left: a title typed with its artist, "Strobe - deadmau5" or "deadmau5 - Strobe", still makes a second page, because the key ignores case and punctuation but keeps every word (corrected Dec 10; see 0002).
 
 ## 9. Roadmap (post capstone)
 
