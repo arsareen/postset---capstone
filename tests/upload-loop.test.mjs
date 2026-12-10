@@ -75,6 +75,55 @@ export default {
     expect(await t.url()).toContain('next=add.html');
   },
 
+  // Every screen is behind sign-in (decision 0003): signed out, each one sends
+  // you to sign in and remembers where you were going.
+  'Negative: signed out, the song, show, search and profile pages send you to sign in first': async (t) => {
+    await t.seed({
+      users: [maya], shows: [show], setlist_songs: [pumpUpTheJam],
+      clips: [clip('maya-1', maya, pumpUpTheJam, '2026-10-11T01:10:00Z')],
+    });
+    for (const page of [songPage(pumpUpTheJam), 'event.html?show=anotr-pacha-nyc', 'search.html', 'profile.html']) {
+      await t.open(page);
+      await t.waitFor(() => location.pathname.endsWith('signin.html'), { what: `the sign-in page after opening ${page}` });
+      expect(decodeURIComponent(await t.url())).toContain('next=' + page);
+      expect(await t.count('#video, .setlist li, .result-row')).toBe(0);
+    }
+    expect(t.errors).toEqual([]);
+  },
+
+  'Negative: a file that isn’t a video is stopped before upload with a clear message': async (t) => {
+    await t.seed({ users: [maya], shows: [show], signedInAs: maya.id });
+    await t.open('add.html?show=anotr-pacha-nyc');
+    await t.chooseFile('#roll-input', 'thumb.jpg');
+    await t.waitForText('That isn’t a video file.', '#main');
+    expect(await t.js(() => document.getElementById('next').disabled)).toBe(true);
+    const db = await t.db();
+    expect(db.clips.length).toBe(0);
+    expect(db.storage.length).toBe(0);
+  },
+
+  // The storage bucket's limit is 50 MB (decision 0004). The page checks first,
+  // so a big file is turned down before any of it is sent.
+  'Negative: a video over 50 MB is stopped before upload with a clear message, and 50 MB exactly is allowed': async (t) => {
+    await t.seed({ users: [maya], shows: [show], signedInAs: maya.id });
+    await t.open('add.html?show=anotr-pacha-nyc');
+    await t.waitFor('#roll-input');
+    await t.js(() => {
+      const big = new File([new ArrayBuffer(50 * 1024 * 1024 + 1)], 'long-set.mp4', { type: 'video/mp4' });
+      const dt = new DataTransfer();
+      dt.items.add(big);
+      const input = document.getElementById('roll-input');
+      input.files = dt.files;
+      input.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+    await t.waitForText('That video is over 50 MB.', '#main');
+    expect(await t.js(() => document.getElementById('next').disabled)).toBe(true);
+    expect(await t.js(() => ClipsStore.checkFile({ type: 'video/mp4', size: 50 * 1024 * 1024, name: 'exactly-50.mp4' }))).toBe('');
+    const db = await t.db();
+    expect(db.clips.length).toBe(0);
+    expect(db.storage.length).toBe(0);
+  },
+
   'Access rule: only the uploader sees Retag and Delete on a clip': async (t) => {
     await t.seed({
       users: [maya, viewer], shows: [show], setlist_songs: [pumpUpTheJam],
