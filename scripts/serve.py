@@ -16,6 +16,14 @@ SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src")
 
 
 class NoCache(http.server.SimpleHTTPRequestHandler):
+    # Python guesses types from the system, and on some Windows machines the
+    # registry says .js or .css is plain text, which Chrome won't run or apply.
+    extensions_map = {
+        **http.server.SimpleHTTPRequestHandler.extensions_map,
+        ".html": "text/html", ".js": "text/javascript", ".css": "text/css",
+        ".svg": "image/svg+xml", ".jpg": "image/jpeg", ".mp4": "video/mp4",
+    }
+
     def end_headers(self):
         self.send_header("Cache-Control", "no-store")
         super().end_headers()
