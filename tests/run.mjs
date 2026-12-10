@@ -58,8 +58,11 @@ function startServer() {
 function findChrome() {
   const options = [process.env.CHROME,
     '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+    path.join(os.homedir(), 'Applications/Google Chrome.app/Contents/MacOS/Google Chrome'),
     '/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser',
-    'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe'];
+    'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
+    'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe',
+    process.env.LOCALAPPDATA && path.join(process.env.LOCALAPPDATA, 'Google\\Chrome\\Application\\chrome.exe')];
   const found = options.find((p) => p && fs.existsSync(p));
   if (!found) throw new Error('Google Chrome not found. Install it, or set CHROME=/path/to/chrome');
   return found;
