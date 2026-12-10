@@ -78,7 +78,7 @@ All of it lives in one file, `supabase/schema.sql`: tables, access policies, the
 **Where the setlist comes from** (decision record [0002](decisions/0002-setlist-and-song-tagging.md)):
 - Each show has its own setlist, in order.
 - At upload you pick a song from that show's setlist, or type a new title, which is added to the end of the list.
-- Titles are matched on a cleaned-up version of the name (lowercase, punctuation stripped, a trailing " - Artist" removed), so "Strobe", "strobe" and "Strobe - deadmau5" all land on one song page.
+- Titles are matched on a cleaned-up version of the name (lowercase, apostrophes and punctuation stripped, spaces collapsed), so "Strobe", "strobe" and "STROBE!" all land on one song page. *(Corrected Dec 10: this plan also said a trailing " - Artist" would be removed. That was never built; see 0002.)*
 - The cleaning happens inside the database (`add_song` plus the unique index), so no screen can create a duplicate by skipping it.
 - Whoever created the show can reorder its setlist.
 
