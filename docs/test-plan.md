@@ -11,7 +11,7 @@
 | Story | Acceptance criterion | Test (file) |
 |---|---|---|
 | 1 | AC1: Given a song was performed and at least one clip exists for it, when I open that song's page, then I can watch a clip of it. | *a viewer who filmed nothing can watch a song someone else uploaded* (`story1-watch.test.mjs`). Checks that the video loads someone else's clip, has a frame, and its clock moves. |
-| 1 | AC2: Given no one has uploaded a clip of a song yet, when I open that song's page, then I see a clear "no clips yet" state rather than an error or blank screen. | *a song with no clips yet shows a clear empty state* (`story1-watch.test.mjs`). Checks the "No clips of … yet" message, the "Add the first angle" button and the neighboring songs, and that there's no player and no error. |
+| 1 | AC2 (reworded Dec 10): Given a song has no clips left (its last clip was retagged or deleted, so it left the setlist), when I open an old link to that song's page, then I see a clear "isn't on this setlist" message with a way back to the setlist, rather than an error or blank screen. | *an old link to a song whose last clip was deleted says it isn't on the setlist, with a way back* (`story1-watch.test.mjs`). Maya deletes her only clip of the song through the song page, then a viewer opens the old link: checks the message, the "Back to the setlist" link, no player and no errors. |
 | 6 | AC1: Given multiple people uploaded clips of the same song, when I open that song, then I see all available angles listed together. | *every angle of a song from different people is listed together* and *another song on the setlist keeps its own section of angles* (`story6-angles.test.mjs`). Check all 3 angles from 2 people in filming order, switching angles, and that another song's clip never mixes in. |
 | 6 | AC2: Given only one angle exists, when I open it, then the single clip displays correctly without a broken "compare angles" state. | *a song with one angle plays it without a broken compare-angles strip* and *the uploader of the only angle is told it is theirs so far* (`story6-angles.test.mjs`). Check that there's no angle strip, the invite to add an angle shows, and the clip plays. |
 | 7 | AC1: Given an event has clips tagged to songs, when I open the event page, then clips are grouped and browsable by song. | *the event page groups clips by song, in setlist order, and each song opens* (`story7-setlist.test.mjs`). Checks the rows in setlist order with each song's count, that a song nobody filmed stays on the list, and that tapping a song opens its angles. |
@@ -31,6 +31,7 @@ The whole MVP loop, through the real upload screen: *two people upload the same 
 - Uploading without picking a song is stopped with "Pick the song, or 'Don't know it yet'", and nothing is saved (`upload-loop.test.mjs`).
 - Signed out, the upload page and the home page send you to sign in (`upload-loop.test.mjs`, `smoke.test.mjs`).
 - A song link that isn't on the setlist shows "Song not found" (`story1-watch.test.mjs`).
+- A song entered on a setlist up front that nobody has filmed shows "No clips of … yet" with an "Add the first angle" button (`story1-watch.test.mjs`). This was Story 1 AC2's test until Dec 10.
 - A show that doesn't exist shows "That show isn't on PostSet" (`story7-setlist.test.mjs`).
 - Access rule: only the uploader sees Retag and Delete. Deleting your only clip of a song you added removes the clip and the song (`upload-loop.test.mjs`).
 - A wrong password shows "That email and password don't match an account." Signing up sends you back to the page you were trying to open (`accounts-retag-search.test.mjs`).
@@ -62,6 +63,7 @@ For each covered path, I broke the app on purpose, ran the tests, then put the f
 | Sign-in always goes home instead of back to the page you wanted | `src/signin.js` | The accounts test failed |
 | Search never matches a song | `src/search.js` | The Story 9 test failed |
 | The number boxes always use the plural ("1 Shows") | `src/app.js` | Both Story 10 profile tests failed |
+| After a delete, the song page's old video looks up page parts by id that are gone (the bug the new Story 1 AC2 test found on Dec 10, now fixed) | `src/song.js` | Story 1 AC2 and the delete test failed |
 | Song search becomes case-sensitive | `src/song-key.js` | **Nothing failed.** "JAM" just turned into "the", and "pump up the" still matches "pump up the jam". The break above covers the real risk (one song splitting in two). |
 
 ## What I chose not to cover, and why
