@@ -156,7 +156,7 @@ A ticked criterion (`[x]`) is built and covered by an automated test in `tests/`
 | 7. Browse by setlist | Must | Built. All three criteria tested. Reworded and extended on Nov 29. See Story 7. |
 | 8. A better angle than mine | Could | Built, as part of Story 6: your clip sits in the same angle strip as everyone else's. The "only my angle" criterion is tested. |
 | 9. Search songs and events | Should | Built. All three criteria tested. |
-| 10. Profile | Should | Cut down on Nov 29 to your account, your clips and sign out. See Story 10. Checked by hand. |
+| 10. Profile | Should | Cut down on Nov 29 to your account, your clips and sign out. See Story 10. Its clip, show and song counts are tested (Dec 10); the rest is checked by hand. |
 | 11. Upload and tag a clip | Must | Built. All four criteria tested, including the full upload flow from two accounts. Added Nov 29. |
 
 ## Screen expectations (written before prototyping)
