@@ -11,7 +11,7 @@
 | Story | Acceptance criterion | Test (file) |
 |---|---|---|
 | 1 | AC1: Given a song was performed and at least one clip exists for it, when I open that song's page, then I can watch a clip of it. | *a viewer who filmed nothing can watch a song someone else uploaded* (`story1-watch.test.mjs`). Checks that the video loads someone else's clip, has a frame, and its clock moves. |
-| 1 | AC2 (reworded Dec 10): Given a song has no clips left (its last clip was retagged or deleted, so it left the setlist), when I open an old link to that song's page, then I see a clear "isn't on this setlist" message with a way back to the setlist, rather than an error or blank screen. | *an old link to a song whose last clip was deleted says it isn't on the setlist, with a way back* (`story1-watch.test.mjs`). Maya deletes her only clip of the song through the song page, then a viewer opens the old link: checks the message, the "Back to the setlist" link, no player and no errors. |
+| 1 | AC2 (reworded Dec 10): Given a song has no clips left (its last clip was retagged or deleted, so it left the setlist), when I open an old link to that song's page, then I see a clear "isn't on this setlist" message with a way back to the setlist, rather than an error or blank screen. | *an old link to a song whose last clip was deleted says it isn't on the setlist, with a way back* (`story1-watch.test.mjs`). Maya deletes her only clip of the song through the song page and lands back on the setlist, without the song. Then a viewer opens the old link: checks the message, the "Back to the setlist" link, no player and no errors. |
 | 6 | AC1: Given multiple people uploaded clips of the same song, when I open that song, then I see all available angles listed together. | *every angle of a song from different people is listed together* and *another song on the setlist keeps its own section of angles* (`story6-angles.test.mjs`). Check all 3 angles from 2 people in filming order, switching angles, and that another song's clip never mixes in. |
 | 6 | AC2: Given only one angle exists, when I open it, then the single clip displays correctly without a broken "compare angles" state. | *a song with one angle plays it without a broken compare-angles strip* and *the uploader of the only angle is told it is theirs so far* (`story6-angles.test.mjs`). Check that there's no angle strip, the invite to add an angle shows, and the clip plays. |
 | 7 | AC1: Given an event has clips tagged to songs, when I open the event page, then clips are grouped and browsable by song. | *the event page groups clips by song, in setlist order, and each song opens* (`story7-setlist.test.mjs`). Checks the rows in setlist order with each song's count, that a song nobody filmed stays on the list, and that tapping a song opens its angles. |
@@ -35,7 +35,8 @@ The whole MVP loop, through the real upload screen: *two people upload the same 
 - A song link that isn't on the setlist shows "Song not found" (`story1-watch.test.mjs`).
 - A song entered on a setlist up front that nobody has filmed shows "No clips of … yet" with an "Add the first angle" button (`story1-watch.test.mjs`). This was Story 1 AC2's test until Dec 10.
 - A show that doesn't exist shows "That show isn't on PostSet" (`story7-setlist.test.mjs`).
-- Access rule: only the uploader sees Retag and Delete. Deleting your only clip of a song you added removes the clip and the song (`upload-loop.test.mjs`).
+- Access rule: only the uploader sees Retag and Delete. Deleting your only clip of a song you added removes the clip and the song, and takes you back to the setlist instead of a "not found" page. Deleting one of two angles keeps you on the song with the other one (`upload-loop.test.mjs`, the last two parts added Dec 10 with the fix).
+- Retag on a clip that can't be loaded (offline, a paused project) says "Couldn't load this", not that the clip may have been deleted (`accounts-retag-search.test.mjs`, added Dec 10 with the fix).
 - A wrong password shows "That email and password don't match an account." Signing up sends you back to the page you were trying to open (`accounts-retag-search.test.mjs`).
 - Search with no matches says "Nothing matches" instead of showing a blank list (`accounts-retag-search.test.mjs`).
 - A clip whose video can't be reached (the file is gone, or Supabase didn't answer) says "Couldn't load this video. Check your connection and refresh." It used to blame the browser (`story1-watch.test.mjs`, added Dec 10 with the fix).
@@ -46,7 +47,8 @@ The whole MVP loop, through the real upload screen: *two people upload the same 
 - **Accounts:** create an account, sign out, and sign back in (`accounts-retag-search.test.mjs`).
 - **Retag:** moving a clip tagged ID to a real song makes it an angle of that song, and the empty ID song leaves the setlist (decision 0007).
 - **Story 9, search:** finds a song and a show, opens either one, and says when nothing matches. All three of its criteria are covered.
-- **Still frames:** your own clip with no still frame gets one the first time you play it, saved as a new file and never an overwrite, because storage has no rule for replacing a file (`upload-loop.test.mjs`, added Dec 10 with the fix).
+- **Still frames:** your own clip with no still frame gets one the first time you play it, saved as a new file and never an overwrite, because storage has no rule for replacing a file. If an earlier try left the file but didn't save the row, the next play uses that file (`upload-loop.test.mjs`, both added Dec 10 with their fixes).
+- **Upload screen numbering:** setlist songs are numbered by their place in the setlist, the same as on the show page, even after an empty song leaves a gap in the stored positions (`upload-loop.test.mjs`, added Dec 10 with the fix).
 - **Story 10, profile counts:** one clip says "1 Clip, 1 Show, 1 Song" (not "1 Shows"), and only your own clips count (`profile.test.mjs`). Added Dec 10 with the shared number-box helper in `app.js`.
 
 ## Proof the tests catch breakage
@@ -68,7 +70,12 @@ For each covered path, I broke the app on purpose, ran the tests, then put the f
 | Sign-in always goes home instead of back to the page you wanted | `src/signin.js` | The accounts test failed |
 | Search never matches a song | `src/search.js` | The Story 9 test failed |
 | The number boxes always use the plural ("1 Shows") | `src/app.js` | Both Story 10 profile tests failed |
-| After a delete, the song page's old video looks up page parts by id that are gone (the bug the new Story 1 AC2 test found on Dec 10, now fixed) | `src/song.js` | Story 1 AC2 and the delete test failed |
+| After a delete, the song page's old video looks up page parts by id that are gone (the bug the new Story 1 AC2 test found on Dec 10, now fixed) | `src/song.js` | Story 1 AC2 and the delete test failed. *Later on Dec 10, deleting a song's last angle was changed to go back to the setlist, so the song page is never redrawn without its player. This break no longer fails any test; the fix stays as a safeguard.* |
+| Deleting a song's last angle reloads the song page ("Song not found") instead of going back to the setlist | `src/song.js` | Story 1 AC2 and the delete test failed |
+| Deleting any angle goes back to the setlist, even when another angle is left | `src/song.js` | The one-of-two delete test failed |
+| The upload screen numbers songs by stored position (the old code) | `src/add.js` | The numbering test failed |
+| A clip that can't be loaded counts as "no such clip" (the old code) | `src/clips-store.js` | The retag couldn't-load test failed |
+| A still frame file left by an earlier try blocks every later try (the old code) | `src/clips-store.js` | The earlier-try still-frame test failed |
 | With no link to the video, the page sets it anyway and says "can't play in this browser" (the old behaviour) | `src/song.js` | The can't-be-reached edge test failed |
 | The still frame is saved as an overwrite (`upsert: true`, the old code) | `src/clips-store.js` | The still-frame test failed |
 | The upload page has no hint for a name with no A to Z or numbers (the old code) | `src/add.js` | The "ロック" negative test failed |
