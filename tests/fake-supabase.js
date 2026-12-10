@@ -4,11 +4,14 @@
 // between tests. It copies the rules in supabase/schema.sql that the screens
 // depend on:
 //   - add_song: titles matched by song_key; "id"/"I.D." saved as "ID"; new songs join the end
-//   - only the uploader can change or delete a clip (updates/deletes on other rows affect nothing)
+//   - only the uploader can change or delete a clip (updates/deletes on other rows affect nothing),
+//     and a clip's files and new song must be in their own folder and the same show
+//   - shows and setlist_songs can only be read (no grant to change them)
+//   - song titles are 1 to 80 characters
 //   - a user-added song is removed when its last clip leaves it
 //   - signed out, every table reads as empty
 //   - storage adds files but never overwrites one (schema.sql has no UPDATE policy
-//     on storage, and an upsert needs it)
+//     on storage, and an upsert needs it), and you can only remove your own files
 // Uploaded files aren't kept; signed URLs point at small fixture files. A path
 // listed in a seeded `missing` array gets no link, like a file that's gone.
 
@@ -70,9 +73,8 @@
       if (t !== 'clips') return err('new row violates row-level security policy for table "' + t + '"', '42501');
       var row = Object.assign({ id: uuid(), uploaded_by: me, created_at: new Date().toISOString(),
         thumb_path: null, duration_s: null, recorded_at: null }, clone(this.payload));
-      if (row.uploaded_by !== me || row.storage_path.split('/')[0] !== me) return err('new row violates row-level security policy for table "clips"', '42501');
-      var song = db.setlist_songs.filter(function (s) { return s.id === row.song_id; })[0];
-      if (!song || song.show_id !== row.show_id) return err('insert or update on table "clips" violates foreign key constraint', '23503');
+      if (!clipRowAllowed(row, me)) return err('new row violates row-level security policy for table "clips"', '42501');
+      if (!songInShow(row)) return err('insert or update on table "clips" violates foreign key constraint', '23503');
       db.clips.push(row); save();
       return this.respond([row]);
     }
@@ -80,9 +82,15 @@
     var rows = db[t].filter(function (r) { return self.filters.every(function (f) { return f(r); }); });
 
     if (this.op === 'update' || this.op === 'delete') {
-      if (t !== 'clips') return ok([]);
+      if (t !== 'clips') return err('permission denied for table ' + t, '42501');
       rows = rows.filter(function (r) { return r.uploaded_by === me; }); // RLS: only your own
       if (this.op === 'update') {
+        // Check every changed row first, like the policy's with-check and the foreign key.
+        for (var i = 0; i < rows.length; i++) {
+          var next = Object.assign(clone(rows[i]), clone(self.payload));
+          if (!clipRowAllowed(next, me)) return err('new row violates row-level security policy for table "clips"', '42501');
+          if (!songInShow(next)) return err('insert or update on table "clips" violates foreign key constraint', '23503');
+        }
         rows.forEach(function (r) {
           var oldSong = r.song_id;
           Object.assign(r, clone(self.payload));
@@ -119,6 +127,16 @@
   };
   Query.prototype.then = function (res, rej) { return this.run().then(res, rej); };
 
+  // The clips policy's check: yours, with its video and still frame in your folder.
+  function clipRowAllowed(row, me) {
+    return row.uploaded_by === me && String(row.storage_path).split('/')[0] === me &&
+      (row.thumb_path == null || String(row.thumb_path).split('/')[0] === me);
+  }
+  // The foreign key (song_id, show_id): the song is on that show's setlist.
+  function songInShow(row) {
+    return db.setlist_songs.some(function (s) { return s.id === row.song_id && s.show_id === row.show_id; });
+  }
+
   // ---------- rpc('add_song') ----------
   function addSong(args) {
     var me = uid();
@@ -129,6 +147,7 @@
     var k = songKey(t);
     var found = db.setlist_songs.filter(function (s) { return s.show_id === args.p_show_id && s.normalized_title === k; })[0];
     if (found) return ok(clone(found));
+    if (t.length > 80) return err('new row for relation "setlist_songs" violates check constraint "setlist_songs_title_check"', '23514');
     var pos = db.setlist_songs.filter(function (s) { return s.show_id === args.p_show_id; })
       .reduce(function (m, s) { return Math.max(m, s.position); }, 0) + 1;
     var song = { id: nextId(), show_id: args.p_show_id, title: t, normalized_title: k, position: pos, created_by: me };
@@ -150,9 +169,12 @@
         return ok({ path: path });
       },
       remove: function (paths) {
-        db.storage = db.storage.filter(function (o) { return paths.indexOf(o.path) < 0; });
+        // Storage's rules skip files that aren't yours, without an error.
+        var me = uid();
+        var mine = paths.filter(function (p) { return me && p.split('/')[0] === me; });
+        db.storage = db.storage.filter(function (o) { return mine.indexOf(o.path) < 0; });
         save();
-        return ok(paths.map(function (p) { return { name: p }; }));
+        return ok(mine.map(function (p) { return { name: p }; }));
       },
       createSignedUrls: function (paths) {
         if (!uid()) return err('not authenticated');
