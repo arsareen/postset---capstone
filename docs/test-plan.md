@@ -29,7 +29,9 @@ The whole MVP loop, through the real upload screen: *two people upload the same 
 ## Negative, error and edge cases
 
 - Uploading without picking a song is stopped with "Pick the song, or 'Don't know it yet'", and nothing is saved (`upload-loop.test.mjs`).
-- Signed out, the upload page and the home page send you to sign in (`upload-loop.test.mjs`, `smoke.test.mjs`).
+- Signed out, every screen sends you to sign in and remembers where you were going: home, upload (`smoke.test.mjs`, `upload-loop.test.mjs`), and since Dec 10 the song, show, search and profile pages too (`upload-loop.test.mjs`).
+- A file that isn't a video is stopped with "That isn't a video file.", **Next** stays off, and nothing is saved (`upload-loop.test.mjs`, added Dec 10).
+- A video over 50 MB is stopped with "That video is over 50 MB." before any of it is sent, and a file of exactly 50 MB is still allowed (`upload-loop.test.mjs`, added Dec 10).
 - A song link that isn't on the setlist shows "Song not found" (`story1-watch.test.mjs`).
 - A song entered on a setlist up front that nobody has filmed shows "No clips of … yet" with an "Add the first angle" button (`story1-watch.test.mjs`). This was Story 1 AC2's test until Dec 10.
 - A show that doesn't exist shows "That show isn't on PostSet" (`story7-setlist.test.mjs`).
@@ -70,13 +72,17 @@ For each covered path, I broke the app on purpose, ran the tests, then put the f
 | With no link to the video, the page sets it anyway and says "can't play in this browser" (the old behaviour) | `src/song.js` | The can't-be-reached edge test failed |
 | The still frame is saved as an overwrite (`upsert: true`, the old code) | `src/clips-store.js` | The still-frame test failed |
 | The upload page has no hint for a name with no A to Z or numbers (the old code) | `src/add.js` | The "ロック" negative test failed |
+| Signed out, pages no longer send you to sign in | `src/supabase-client.js` | The three signed-out tests failed (home, upload, and the other four pages) |
+| The "isn't a video" check is removed | `src/clips-store.js` | The not-a-video test failed |
+| The 50 MB check is removed | `src/clips-store.js` | The over-50 MB test failed |
+| The 50 MB check also turns down exactly 50 MB (`>=` instead of `>`) | `src/clips-store.js` | The over-50 MB test failed |
 | Song search becomes case-sensitive | `src/song-key.js` | **Nothing failed.** "JAM" just turned into "the", and "pump up the" still matches "pump up the jam". The break above covers the real risk (one song splitting in two). |
 
 ## What I chose not to cover, and why
 
 - **The database rules themselves** (row-level security, the `add_song` function, the trigger that drops an empty song). They live in Supabase, and the tests run against a fake that copies them. A passing test proves the screens follow the rules, not that Supabase enforces them. They're checked by hand, not by this suite. A real automated check would need a separate test Supabase project.
 - **Real sign-up and sign-in against Supabase Auth**, including the email confirmation setting. The fake signs people in directly.
-- **Real video upload to Supabase Storage**: file size limits, slow networks, and the private bucket's signed links. The fake keeps no files and serves a 2-second fixture.
+- **Real video upload to Supabase Storage**: the bucket's own 50 MB limit (the page's check before upload is tested), slow networks, and the private bucket's signed links. The fake keeps no files and serves a 2-second fixture.
 - **Thumbnails and filming times from real phone videos** (iPhone `.MOV`/HEVC). The fixture is a small H.264 MP4.
 - **The rest of Profile (Story 10)**: Should-band, not in the MVP slice. Its counts are tested (above); the list of your clips is checked by hand.
 - **Phone browsers.** Tests run in desktop Chrome at a phone-sized screen, not Safari on iOS.
