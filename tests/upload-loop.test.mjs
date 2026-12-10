@@ -105,5 +105,6 @@ export default {
     const db = await t.db();
     expect(db.clips.length).toBe(0);
     expect(db.setlist_songs.length).toBe(0);
+    expect(t.errors).toEqual([]);
   },
 };

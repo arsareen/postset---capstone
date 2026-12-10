@@ -27,9 +27,40 @@ export default {
     expect(t.errors).toEqual([]);
   },
 
-  // AC2: Given no one has uploaded a clip of a song yet, when I open that
-  // song's page, then I see a clear "no clips yet" state rather than an error or blank screen.
-  'Story 1 AC2: a song with no clips yet shows a clear empty state, not an error or a blank screen': async (t) => {
+  // AC2 (reworded Dec 10): Given a song has no clips left (its last clip was
+  // retagged or deleted, so it left the setlist), when I open an old link to
+  // that song's page, then I see a clear "isn't on this setlist" message with a
+  // way back to the setlist, rather than an error or blank screen.
+  'Story 1 AC2: an old link to a song whose last clip was deleted says it isn’t on the setlist, with a way back': async (t) => {
+    await t.seed({
+      users: [maya, viewer], shows: [show],
+      setlist_songs: [{ ...pumpUpTheJam, created_by: maya.id }, relaxMyEyes],
+      clips: [clip('maya-1', maya, pumpUpTheJam, '2026-10-11T01:10:00Z')],
+      signedInAs: maya.id,
+    });
+    // Maya deletes her only clip of the song she added, so the song leaves the setlist.
+    await t.open(songPage(pumpUpTheJam));
+    await t.click('#del');
+    await t.click('#yes-del');
+    await t.waitForText('Song not found');
+
+    // Later, a viewer opens the old link.
+    await t.js(() => window.db.auth.signOut());
+    await t.js(() => window.db.auth.signInWithPassword({ email: 'viewer@test.dev', password: 'secret123' }));
+    await t.open(songPage(pumpUpTheJam));
+    await t.waitForText('Song not found');
+    expect(await t.text('.empty-box')).toContain('That song isn’t on this setlist');
+    expect(await t.count('#video')).toBe(0);
+    const back = await t.js(() => { const a = document.querySelector('.empty-box a'); return a && { text: a.textContent, href: a.getAttribute('href') }; });
+    expect(back.text).toBe('Back to the setlist');
+    expect(back.href).toContain('event.html?show=anotr-pacha-nyc');
+    expect(await t.text('body')).notToContain('can’t reach');
+    expect(t.errors).toEqual([]);
+  },
+
+  // Edge case: a song entered on a setlist up front (no creator, so it stays
+  // with no clips) shows "no clips yet". This was AC2's wording until Dec 10.
+  'Story 1 edge: a setlist song nobody has filmed yet shows a clear "no clips yet" state': async (t) => {
     await t.seed({
       users: [maya, viewer],
       shows: [show],

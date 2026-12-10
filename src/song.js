@@ -72,14 +72,20 @@
       '<div class="rail"><button type="button" id="sound" aria-pressed="false"></button></div>' +
       '<div class="imm-bottom"><div class="progress"><i id="prog"></i></div><div id="angles"></div></div>';
 
+    // Keep these elements, not their ids: after a delete the page is redrawn,
+    // and the old video can still fire an event or two.
     var video = document.getElementById('video');
+    var prog = document.getElementById('prog');
+    var pausedMark = document.getElementById('paused');
+    var badge = document.getElementById('badge');
     video.addEventListener('timeupdate', function () {
-      if (video.duration) document.getElementById('prog').style.width = (100 * video.currentTime / video.duration) + '%';
+      if (video.duration) prog.style.width = (100 * video.currentTime / video.duration) + '%';
     });
-    video.addEventListener('play', function () { document.getElementById('paused').hidden = true; });
-    video.addEventListener('pause', function () { document.getElementById('paused').hidden = false; });
+    video.addEventListener('play', function () { pausedMark.hidden = true; });
+    video.addEventListener('pause', function () { pausedMark.hidden = false; });
     video.addEventListener('error', function () {
-      document.getElementById('badge').querySelector('.mono').textContent = 'This video can’t play in this browser';
+      var line = badge.querySelector('.mono');
+      if (line) line.textContent = 'This video can’t play in this browser';
     });
     document.getElementById('tap').addEventListener('click', function () {
       if (video.paused) video.play(); else video.pause();
