@@ -122,6 +122,7 @@
   window.ClipsStore = {
     isIdTag: isIdTag,
     findShow: findShow,
+    showById: showById,
     checkFile: checkFile,
     shows: function () { return shows; },
 

@@ -18,8 +18,6 @@
     return esc(text.slice(0, i)) + '<mark>' + esc(text.slice(i, i + q.length)) + '</mark>' + esc(text.slice(i + q.length));
   }
 
-  function showById(id) { return store.shows().filter(function (s) { return s.id === id; })[0]; }
-
   function showRow(s, q) {
     var n = counts['show' + s.id] || 0;
     return '<li><a class="result-row" href="' + PS.link('event.html', { show: s.slug }) + '">' +
@@ -29,7 +27,7 @@
   }
 
   function songRow(song, q) {
-    var s = showById(song.show_id);
+    var s = store.showById(song.show_id);
     var n = counts[song.id] || 0;
     var href = PS.link(n ? 'song.html' : 'add.html', { show: s.slug, song: song.normalized_title });
     return '<li><a class="result-row" href="' + href + '">' +
