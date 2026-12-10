@@ -36,12 +36,15 @@ The whole MVP loop, through the real upload screen: *two people upload the same 
 - Access rule: only the uploader sees Retag and Delete. Deleting your only clip of a song you added removes the clip and the song (`upload-loop.test.mjs`).
 - A wrong password shows "That email and password don't match an account." Signing up sends you back to the page you were trying to open (`accounts-retag-search.test.mjs`).
 - Search with no matches says "Nothing matches" instead of showing a blank list (`accounts-retag-search.test.mjs`).
+- A clip whose video can't be reached (the file is gone, or Supabase didn't answer) says "Couldn't load this video. Check your connection and refresh." It used to blame the browser (`story1-watch.test.mjs`, added Dec 10 with the fix).
+- A song name with no letter A to Z or number, like "ロック", says why it can't be added, instead of the "Use it" button just not appearing (`upload-loop.test.mjs`, added Dec 10 with the fix).
 
 ## Outside the MVP slice, also tested
 
 - **Accounts:** create an account, sign out, and sign back in (`accounts-retag-search.test.mjs`).
 - **Retag:** moving a clip tagged ID to a real song makes it an angle of that song, and the empty ID song leaves the setlist (decision 0007).
 - **Story 9, search:** finds a song and a show, opens either one, and says when nothing matches. All three of its criteria are covered.
+- **Still frames:** your own clip with no still frame gets one the first time you play it, saved as a new file and never an overwrite, because storage has no rule for replacing a file (`upload-loop.test.mjs`, added Dec 10 with the fix).
 - **Story 10, profile counts:** one clip says "1 Clip, 1 Show, 1 Song" (not "1 Shows"), and only your own clips count (`profile.test.mjs`). Added Dec 10 with the shared number-box helper in `app.js`.
 
 ## Proof the tests catch breakage
@@ -64,6 +67,9 @@ For each covered path, I broke the app on purpose, ran the tests, then put the f
 | Search never matches a song | `src/search.js` | The Story 9 test failed |
 | The number boxes always use the plural ("1 Shows") | `src/app.js` | Both Story 10 profile tests failed |
 | After a delete, the song page's old video looks up page parts by id that are gone (the bug the new Story 1 AC2 test found on Dec 10, now fixed) | `src/song.js` | Story 1 AC2 and the delete test failed |
+| With no link to the video, the page sets it anyway and says "can't play in this browser" (the old behaviour) | `src/song.js` | The can't-be-reached edge test failed |
+| The still frame is saved as an overwrite (`upsert: true`, the old code) | `src/clips-store.js` | The still-frame test failed |
+| The upload page has no hint for a name with no A to Z or numbers (the old code) | `src/add.js` | The "ロック" negative test failed |
 | Song search becomes case-sensitive | `src/song-key.js` | **Nothing failed.** "JAM" just turned into "the", and "pump up the" still matches "pump up the jam". The break above covers the real risk (one song splitting in two). |
 
 ## What I chose not to cover, and why
