@@ -8,7 +8,9 @@
 
 **Acceptance criteria**
 - [x] Given a song was performed at an event and at least one clip has been uploaded for it, when I open that song's page, then I can watch a clip of it.
-- [x] Given no one has uploaded a clip of a song yet, when I open that song's page, then I see a clear "no clips yet" state rather than an error or blank screen.
+- [x] Given a song has no clips left (its last clip was retagged or deleted, so it left the setlist), when I open an old link to that song's page, then I see a clear "isn't on this setlist" message with a way back to the setlist, rather than an error or blank screen.
+
+**Changed (Dec 10): criterion 2 reworded.** It said: "Given no one has uploaded a clip of a song yet, when I open that song's page, then I see a clear 'no clips yet' state." **Why:** since Nov 29 the setlist grows from uploads and a song leaves when its last clip does (Story 7), so in the real app a song with no clips is never on the list. Found Dec 10 while checking the app against this backlog: the only way to reach such a song is an old link, so that's what the criterion now covers. The "no clips yet" screen stays for a song entered on a setlist up front in `supabase/schema.sql`, and its test stays as an edge case.
 
 **Evidence.** CP-M1 concept brief, job story — "so I can stay in the moment and still watch any track later from every angle in the crowd." Interview Q3, Interviewee B — went back on YouTube after the show to find recordings of songs they didn't capture themselves.
 
@@ -141,13 +143,13 @@
 
 **Stories 1, 6, 7 and 11.** A user uploads a clip, tags it to a song on a known setlist, and any other user can browse that setlist and watch every available angle of any song — including ones they never recorded. You could screen-record someone doing this start to finish without saying "imagine it saves."
 
-## Status (Nov 29)
+## Status (updated Dec 10)
 
 A ticked criterion (`[x]`) is built and covered by an automated test in `tests/`. `docs/test-plan.md` names the test for each one. Unticked means it isn't covered by a test: built and checked by hand, or not built.
 
 | Story | Band | Status |
 |---|---|---|
-| 1. Watch a song I never recorded | Must | Built. Both criteria tested. |
+| 1. Watch a song I never recorded | Must | Built. Both criteria tested. Criterion 2 reworded on Dec 10. See Story 1. |
 | 2. Record only the moments that matter | Should | Built: **Film a moment** on the Add screen opens the camera, and nothing asks about songs you didn't film. Checked by hand; no automated test, because the tests can't open a camera. |
 | 3. Clips of a song land together | Should | Built, as part of Story 6. Both criteria tested. |
 | 4. Know if someone already captured it | Won't | Not built. |
