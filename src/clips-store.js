@@ -161,11 +161,6 @@
       return db.from('setlist_songs').select('id, show_id, title, normalized_title, position').then(must);
     },
 
-    // Titles and counts only: for the song picker.
-    songsForEvent: function (eventSlug) {
-      return this.setlist(eventSlug);
-    },
-
     // One song and its clips in filming order. Resolves { song: null } if
     // the song isn't on this show.
     song: function (eventSlug, songKey) {
