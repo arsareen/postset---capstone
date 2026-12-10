@@ -17,4 +17,6 @@
 
 **What I'm giving up.** A new show has to be added in the SQL file, not in the app. Setlist order can be wrong if someone uploads a late song first.
 
+**Changed (Dec 10): shows are read-only now.** I first kept the rules that let any signed-in user create or edit a show, so a screen could be added later. A final code review pointed out that with no screen, those rules only helped someone misuse them. Anyone with an account could add a show from the browser console, with any name and an outside picture, and it would appear on every user's Shows list. `schema.sql` now drops both rules and grants signed-in users read access only. A create-a-show screen would bring them back, with the event list described below.
+
 **What would change my mind.** Real users at shows I wasn't at. Then shows should come from an outside event list (setlist.fm, for example) rather than from typing.

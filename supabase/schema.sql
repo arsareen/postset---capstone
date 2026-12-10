@@ -19,7 +19,8 @@ create table if not exists public.shows (
 alter table public.shows add column if not exists cover text;  -- image path under src/, e.g. img/anotr-pacha-nyc.jpg
 
 -- Row-level security: the database itself decides who sees what.
--- Signed in: read every show, create shows as yourself, change only your own.
+-- Signed in: read every show. Nobody creates or changes shows from the app;
+-- they come only from the list at the end of this file (decision 0005).
 -- Signed out: nothing.
 alter table public.shows enable row level security;
 
@@ -27,14 +28,10 @@ drop policy if exists "Signed-in users can read shows" on public.shows;
 create policy "Signed-in users can read shows"
   on public.shows for select to authenticated using (true);
 
+-- Removed Dec 10: an early plan let signed-in users create and edit shows.
+-- Dropping them here also takes them out of a project that already has them.
 drop policy if exists "Signed-in users can create shows as themselves" on public.shows;
-create policy "Signed-in users can create shows as themselves"
-  on public.shows for insert to authenticated with check (created_by = auth.uid());
-
 drop policy if exists "Creators can change their own shows" on public.shows;
-create policy "Creators can change their own shows"
-  on public.shows for update to authenticated
-  using (created_by = auth.uid()) with check (created_by = auth.uid());
 
 -- ---------- song matching (decision 0002) ----------
 -- The same rule as src/song-key.js: case, apostrophes and punctuation don't
@@ -184,9 +181,11 @@ delete from public.setlist_songs s
 -- automatically; new ones may not, and then every screen says "Couldn't load
 -- this" (error 42501, permission denied for table). So grant it here: exactly
 -- what the policies allow, to signed-in users only. Songs are added only
--- through add_song, so setlist_songs is read-only. Signed out still gets nothing.
+-- through add_song, so setlist_songs is read-only, and shows come only from
+-- this file, so shows is too. Signed out still gets nothing.
 grant usage on schema public to authenticated;
-grant select, insert, update on public.shows to authenticated;
+revoke insert, update, delete on public.shows from authenticated;
+grant select on public.shows to authenticated;
 grant select on public.setlist_songs to authenticated;
 grant select, insert, update, delete on public.clips to authenticated;
 

@@ -105,7 +105,7 @@ This replaces the PRD's free-text song tags. Those had no order for Story 7 to s
 
 | Table or bucket | Read | Write |
 |---|---|---|
-| `shows` | Signed-in users | Anyone signed in can create one; only its creator can change it |
+| `shows` | Signed-in users | Anyone signed in can create one; only its creator can change it *(Built: read-only since Dec 10. Shows come from `schema.sql`, 0005.)* |
 | `setlist_songs` | Signed-in users | Adding goes through `add_song`; reordering and renaming are for the show's creator only *(Built: no reordering or renaming, 0005. A song leaves only when its last clip does, 0007.)* |
 | `clips` | Signed-in users | Only rows where `uploaded_by` is you |
 | Storage | Signed-in users | Uploads only into a folder named after your own user id; delete only your own files |
