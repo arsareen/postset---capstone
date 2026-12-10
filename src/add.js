@@ -231,10 +231,12 @@
     // A picked title that isn't on this setlist yet (typed, then "Use it").
     var pickedNew = selKey && selKey !== 'id' && !state.songs.some(function (s) { return s.key === selKey; });
 
+    // Numbered like the show page: place in the setlist, not the stored
+    // position, which has gaps once an empty song leaves (decision 0007).
     var html = '<ul class="choices" role="radiogroup" aria-label="Song">' + list.map(function (s) {
       var on = s.key === selKey;
       return '<li><button type="button" class="choice pinksel" role="radio" aria-checked="' + on + '" data-title="' + esc(s.title) + '">' +
-        '<span><b><span class="n">' + ('0' + s.position).slice(-2) + '</span>' + esc(s.title) + '</b>' +
+        '<span><b><span class="n">' + ('0' + (state.songs.indexOf(s) + 1)).slice(-2) + '</span>' + esc(s.title) + '</b>' +
         '<span class="mono">' + (s.count ? PS.plural(s.count, 'angle') + ' so far' : 'No angles yet') + '</span></span>' +
         '<span class="radio"></span></button></li>';
     }).join('') +

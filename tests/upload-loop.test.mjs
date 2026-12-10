@@ -4,7 +4,7 @@
 // ship broken, so it goes through the real upload screen, not seeded rows.
 // Also: the negative cases and the access rule (only the uploader can change a clip).
 import { expect } from './run.mjs';
-import { maya, jon, viewer, show, pumpUpTheJam, clip, songPage } from './data.mjs';
+import { maya, jon, viewer, show, pumpUpTheJam, relaxMyEyes, clip, songPage } from './data.mjs';
 
 // Upload tests/fixtures/clip.mp4 through add.html: type `typed` in the song box,
 // then either add it as a new song (`pick` empty) or tap the setlist song titled `pick`.
@@ -191,6 +191,20 @@ export default {
     const db = await t.db();
     expect(db.clips.length).toBe(0);
     expect(db.setlist_songs.length).toBe(1);
+  },
+
+  // Positions get gaps when an empty song leaves (decision 0007). The upload
+  // list numbers songs by their place in the setlist, like the show page.
+  'The upload screen numbers the setlist songs the same way the show page does': async (t) => {
+    const later = { ...relaxMyEyes, position: 3 }; // song 2 left the setlist
+    await t.seed({ users: [maya], shows: [show], setlist_songs: [pumpUpTheJam, later], signedInAs: maya.id });
+    await t.open('add.html?show=anotr-pacha-nyc');
+    await t.chooseFile('#roll-input', 'clip.mp4');
+    await t.click('[data-show="anotr-pacha-nyc"]');
+    await t.click('#next');
+    await t.waitFor('[data-title="Relax My Eyes"]');
+    expect(await t.text('[data-title="Pump up the jam"] .n')).toBe('01');
+    expect(await t.text('[data-title="Relax My Eyes"] .n')).toBe('02');
   },
 
   // A clip uploaded before still frames existed gets one the first time its
