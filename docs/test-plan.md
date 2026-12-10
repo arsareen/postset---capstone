@@ -41,6 +41,7 @@ The whole MVP loop, through the real upload screen: *two people upload the same 
 - **Accounts:** create an account, sign out, and sign back in (`accounts-retag-search.test.mjs`).
 - **Retag:** moving a clip tagged ID to a real song makes it an angle of that song, and the empty ID song leaves the setlist (decision 0007).
 - **Story 9, search:** finds a song and a show, opens either one, and says when nothing matches. All three of its criteria are covered.
+- **Story 10, profile counts:** one clip says "1 Clip, 1 Show, 1 Song" (not "1 Shows"), and only your own clips count (`profile.test.mjs`). Added Dec 10 with the shared number-box helper in `app.js`.
 
 ## Proof the tests catch breakage
 
@@ -60,6 +61,7 @@ For each covered path, I broke the app on purpose, ran the tests, then put the f
 | Retagging saves the show but not the new song | `src/clips-store.js` | The retag test failed |
 | Sign-in always goes home instead of back to the page you wanted | `src/signin.js` | The accounts test failed |
 | Search never matches a song | `src/search.js` | The Story 9 test failed |
+| The number boxes always use the plural ("1 Shows") | `src/app.js` | Both Story 10 profile tests failed |
 | Song search becomes case-sensitive | `src/song-key.js` | **Nothing failed.** "JAM" just turned into "the", and "pump up the" still matches "pump up the jam". The break above covers the real risk (one song splitting in two). |
 
 ## What I chose not to cover, and why
@@ -68,5 +70,5 @@ For each covered path, I broke the app on purpose, ran the tests, then put the f
 - **Real sign-up and sign-in against Supabase Auth**, including the email confirmation setting. The fake signs people in directly.
 - **Real video upload to Supabase Storage**: file size limits, slow networks, and the private bucket's signed links. The fake keeps no files and serves a 2-second fixture.
 - **Thumbnails and filming times from real phone videos** (iPhone `.MOV`/HEVC). The fixture is a small H.264 MP4.
-- **Profile (Story 10)**: Should-band, not in the MVP slice, and checked by hand.
+- **The rest of Profile (Story 10)**: Should-band, not in the MVP slice. Its counts are tested (above); the list of your clips is checked by hand.
 - **Phone browsers.** Tests run in desktop Chrome at a phone-sized screen, not Safari on iOS.
