@@ -33,10 +33,9 @@
       var max = songs.reduce(function (m, s) { return Math.max(m, s.count); }, 0);
       var topCount = songs.filter(function (s) { return s.count === max; }).length;
 
-      document.getElementById('stats').innerHTML =
-        '<div><b>' + songs.length + '</b><span class="mono">' + (songs.length === 1 ? 'Song' : 'Songs') + '</span></div>' +
-        '<div><b>' + clips.length + '</b><span class="mono">' + (clips.length === 1 ? 'Clip' : 'Clips') + '</span></div>' +
-        '<div><b>' + Object.keys(fans).length + '</b><span class="mono">Filmed it</span></div>';
+      document.getElementById('stats').innerHTML = PS.stats([
+        [songs.length, 'Song'], [clips.length, 'Clip'], [Object.keys(fans).length, 'Filmed it', 'Filmed it'],
+      ]);
 
       var addHere = PS.link('add.html', { show: slug });
 

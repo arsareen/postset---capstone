@@ -27,10 +27,9 @@
         out.innerHTML =
           '<div class="profile-id"><div class="avatar xl">' + esc(name.charAt(0).toUpperCase()) + '</div>' +
             '<h2 class="h-lg">' + esc(name) + '</h2><span class="mono">' + esc(email) + '</span></div>' +
-          '<div class="profile-stats"><div class="stats">' +
-            '<div><b>' + mine.length + '</b><span class="mono">' + (mine.length === 1 ? 'Clip' : 'Clips') + '</span></div>' +
-            '<div><b>' + Object.keys(showsFilmed).length + '</b><span class="mono">Shows</span></div>' +
-            '<div><b>' + Object.keys(songsFilmed).length + '</b><span class="mono">Songs</span></div></div></div>' +
+          '<div class="profile-stats"><div class="stats">' + PS.stats([
+            [mine.length, 'Clip'], [Object.keys(showsFilmed).length, 'Show'], [Object.keys(songsFilmed).length, 'Song'],
+          ]) + '</div></div>' +
           '<div class="profile-actions"><a class="btn sm" href="add.html">+ Add a clip</a>' +
             '<button type="button" class="btn sm ghost" id="signout">Sign out</button></div>' +
           '<div class="section-label"><span class="mono">Your clips</span><span class="mono">' + mine.length + '</span></div>' +

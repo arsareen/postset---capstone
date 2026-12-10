@@ -32,6 +32,15 @@
   }
   function plural(n, word, many) { return n + ' ' + (n === 1 ? word : (many || word + 's')); }
 
+  // The row of number boxes on a show and on Profile. Each item is
+  // [count, word] or [count, word, plural]: [2, 'Clip'] shows "2 Clips".
+  function stats(items) {
+    return items.map(function (it) {
+      var n = it[0], word = n === 1 ? it[1] : (it[2] || it[1] + 's');
+      return '<div><b>' + n + '</b><span class="mono">' + esc(word) + '</span></div>';
+    }).join('');
+  }
+
   var ICONS = {
     shows: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.5A1.5 1.5 0 015.5 6h13A1.5 1.5 0 0120 7.5V10a2 2 0 000 4v2.5a1.5 1.5 0 01-1.5 1.5h-13A1.5 1.5 0 014 16.5V14a2 2 0 000-4z"/><path d="M14 6v12" stroke-dasharray="2 2.5"/></svg>',
     search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>',
@@ -122,7 +131,7 @@
   }
 
   window.PS = {
-    esc: esc, link: link, showDate: showDate, clock: clock, dur: dur, plural: plural,
+    esc: esc, link: link, showDate: showDate, clock: clock, dur: dur, plural: plural, stats: stats,
     icons: ICONS, tabbar: tabbar, fatal: fatal, boot: boot, grabFrame: grabFrame, bg: bg, cssUrl: cssUrl,
   };
 })();
