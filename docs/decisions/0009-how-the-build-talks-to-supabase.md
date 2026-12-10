@@ -1,0 +1,21 @@
+# 0009 · One data module, files before songs, and a grant on every table
+
+**Date.** The data module and the upload order date from the first real build (Nov 11, 441b614). The grants were added on 2026-12-01 (953fcf0). Recorded 2026-12-10.
+
+**Status.** Decided. Changes architecture §8 (the upload order) and §6 (access rules alone were never enough). Adds to decision 0001: the browser still talks to Supabase directly, with no server code.
+
+**Context.** The CP-M3 plan said the browser talks to Supabase through `supabase-js`, but not where in the code that happens. It gave the upload as `add_song`, then the file, then the clip row. And it treated the row-level security policies as the whole access story. The build changed all three, and none had a record until now.
+
+**Decision.**
+- **One data module.** Only `src/clips-store.js` reads or writes shows, songs, clips and video files. Every screen calls ClipsStore and never `db.from` or `db.storage` directly. Sign-in is the one exception: `signin.js` and `supabase-client.js` call Supabase Auth (`db.auth`).
+- **Files before songs.** An upload stores the video and its still frame first, then calls `add_song`, then inserts the clip row. A song joins the setlist only after its video is safely stored. If any later step fails, the files are removed again.
+- **A grant on every table.** `supabase/schema.sql` grants signed-in users exactly what the policies allow on each table (`setlist_songs` is read-only, because songs are added only through `add_song`). Signed-out users get nothing.
+
+**Why not the alternative.**
+- Screens calling Supabase themselves: every screen would repeat the same queries, error handling and file paths. And `tests/fake-supabase.js` would have to cover every screen's calls, not one module's.
+- The planned order (`add_song` first): a failed or cancelled upload would leave a song on the setlist with no video behind it.
+- Policies without grants: on my D12 partner's brand-new Supabase project, every screen said "Couldn't load this" (permission denied for table). Older projects open tables to signed-in users on their own; new ones don't. And the fake can't catch a missing grant.
+
+**What I'm giving up.** If the clip row fails after `add_song` has just created a new song, the files are removed but the empty song stays on the setlist. The empty-song trigger (0007) only runs when a clip leaves a song, and this song never had one. I know of this gap and haven't fixed it. A table added later also needs its own grant, or the app breaks the same way; CLAUDE.md now says so.
+
+**What would change my mind.** A server, where one request could create the song and the clip together or not at all. That is out of scope this semester (0001).
