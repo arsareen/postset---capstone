@@ -150,10 +150,29 @@ export default {
     await t.open(songPage(pumpUpTheJam));
     await t.click('#del');
     await t.click('#yes-del');
-    await t.waitForText('Song not found');
+    // The song's last angle is gone, so you land back on the setlist, not a "not found" page.
+    await t.waitFor(() => location.pathname.endsWith('event.html'), { what: 'the setlist after the delete' });
+    await t.waitForText('No clips yet');
+    expect(await t.text('body')).notToContain('Pump up the jam');
     const db = await t.db();
     expect(db.clips.length).toBe(0);
     expect(db.setlist_songs.length).toBe(0);
+    expect(t.errors).toEqual([]);
+  },
+
+  'Access rule: deleting one of two angles keeps you on the song, with the other angle': async (t) => {
+    await t.seed({
+      users: [maya, jon], shows: [show], setlist_songs: [{ ...pumpUpTheJam, created_by: maya.id }],
+      clips: [clip('maya-1', maya, pumpUpTheJam, '2026-10-11T01:10:00Z'), clip('jon-1', jon, pumpUpTheJam, '2026-10-11T01:12:00Z')],
+      signedInAs: maya.id,
+    });
+    await t.open(songPage(pumpUpTheJam) + '&angle=maya-1');
+    await t.click('#del');
+    await t.click('#yes-del');
+    await t.waitFor(() => window.__fakeDb().clips.length === 1, { what: 'the clip to be deleted' });
+    await t.waitFor(() => !document.getElementById('del') && !!document.getElementById('video'), { what: 'the other angle' });
+    expect(await t.url()).toContain('song.html');
+    expect(await t.count('#del')).toBe(0); // Jon's angle isn't Maya's to delete
     expect(t.errors).toEqual([]);
   },
 

@@ -42,7 +42,9 @@ export default {
     await t.open(songPage(pumpUpTheJam));
     await t.click('#del');
     await t.click('#yes-del');
-    await t.waitForText('Song not found');
+    await t.waitFor(() => location.pathname.endsWith('event.html'), { what: 'the setlist after the delete' });
+    await t.waitForText('Relax My Eyes'); // the setlist has drawn, without the deleted song
+    expect(await t.text('body')).notToContain('Pump up the jam');
 
     // Later, a viewer opens the old link.
     await t.js(() => window.db.auth.signOut());

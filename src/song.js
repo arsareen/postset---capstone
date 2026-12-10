@@ -184,6 +184,9 @@
           return;
         }
         closeConfirm();
+        // That was the song's last angle, so the song has left the setlist
+        // (decision 0007): go back to the setlist instead of a "not found" page.
+        if (clips.length === 1) { location.replace(eventLink()); return; }
         history.replaceState(null, '', PS.link('song.html', { show: slug, song: songKey }));
         load();
       });
