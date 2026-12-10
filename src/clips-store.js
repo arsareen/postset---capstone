@@ -59,7 +59,10 @@
     };
     var errors = {};
     if (!findShow(fields.eventSlug)) errors.event = 'Pick the show this was filmed at.';
-    if (!key(fields.songTitle)) errors.song = 'Tag a song, or pick “Don’t know it yet”.';
+    if (!fields.songTitle) errors.song = 'Tag a song, or pick “Don’t know it yet”.';
+    // Matching only counts A to Z and 0 to 9 (decision 0002), so a name
+    // with none of them can't be told apart from any other.
+    else if (!key(fields.songTitle)) errors.song = 'Use at least one letter A to Z or number in the song name, or pick “Don’t know it yet”.';
     else if (fields.songTitle.length > MAX_TITLE) errors.song = 'Keep the song name under ' + MAX_TITLE + ' characters.';
     if (needFile) {
       var fileError = checkFile(fields.file);

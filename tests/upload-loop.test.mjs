@@ -108,6 +108,23 @@ export default {
     expect(t.errors).toEqual([]);
   },
 
+  // Song matching only counts A to Z and 0 to 9 (decision 0002), so a name with
+  // none of them can't be added. The page says why instead of going quiet.
+  'Negative: a song name with no letters A to Z or numbers explains why it can’t be added, and nothing is saved': async (t) => {
+    await t.seed({ users: [maya], shows: [show], setlist_songs: [pumpUpTheJam], signedInAs: maya.id });
+    await t.open('add.html?show=anotr-pacha-nyc');
+    await t.chooseFile('#roll-input', 'clip.mp4');
+    await t.click('[data-show="anotr-pacha-nyc"]');
+    await t.click('#next');
+    await t.waitFor('#song-q');
+    await t.type('#song-q', 'ロック');
+    await t.waitForText('Use at least one letter A to Z or number', '#no-key');
+    expect(await t.count('#use-new')).toBe(0);
+    const db = await t.db();
+    expect(db.clips.length).toBe(0);
+    expect(db.setlist_songs.length).toBe(1);
+  },
+
   // A clip uploaded before still frames existed gets one the first time its
   // uploader plays it. Storage only adds files, so this must not be an overwrite.
   'Your clip with no still frame gets one when you play it': async (t) => {

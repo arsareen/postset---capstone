@@ -251,6 +251,10 @@
         '<div class="input"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc(q.trim()) + '</span>' +
         '<button type="button" class="btn sm" id="use-new">' + (selKey === qk ? 'Picked' : 'Use it') + '</button></div></div>';
     }
+    if (q.trim() && !qk) {
+      // Matching only counts A to Z and 0 to 9 (decision 0002), so this name can't be added.
+      html += '<p class="muted" id="no-key" style="padding:14px 20px 0">Use at least one letter A to Z or number in the song name, or pick “Don’t know it yet”.</p>';
+    }
     if (!list.length && !qk && !state.songs.length) {
       html += '<p class="muted" style="padding:14px 20px 0">No setlist yet. Type the song and you’ll start it.</p>';
     }
