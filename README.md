@@ -10,13 +10,13 @@ Sign in, upload a clip you filmed and tag it to a song, then open any song at a 
 
 **What it is.** PostSet is for people who go to concerts and festivals: everyone uploads the songs they filmed, tagged to the song, so anyone who was there can open a song and watch every angle, including songs they never filmed themselves.
 
-**1. You need**
-- Python 3, to serve the app. Check with `python3 --version` (on Windows: `python --version` or `py --version`).
+### 1. You need
+- Python 3.7 or newer, to serve the app. Check with `python3 --version` (on Windows: `python --version` or `py --version`).
 - Node.js 22 or newer, to write the config file and run the tests. Check with `node --version`.
 - Google Chrome (the tests drive it; the app also works in Safari and Firefox).
 - A free Supabase account (supabase.com) with one new, empty project. **Grading?** You don't need one: see step 3.
 
-**2. Get the code and install**
+### 2. Get the code and install
 
 The commands below are for a Mac or Linux terminal. On Windows, use PowerShell; each step says what to type differently.
 ```
@@ -25,7 +25,7 @@ cd postset---capstone
 ```
 There's no install step: no `npm install`, no packages. The app is plain HTML, CSS and JavaScript, and the Supabase library loads from a CDN.
 
-**3. Set up the database (once per Supabase project)**
+### 3. Set up the database (once per Supabase project)
 
 **Grading? Skip this step.** My Blackboard submission has the two values for my own Supabase project, which already has the database, my three real shows and the clips I filmed. Use them in step 4. (They're not in this repo on purpose; why: [docs/decisions/0008-grader-uses-my-live-project.md](docs/decisions/0008-grader-uses-my-live-project.md).)
 
@@ -35,7 +35,7 @@ Everyone else, set up your own project:
 3. **Table Editor**: `shows` should list three shows (ANOTR twice, and Luke Dean & Max Dean). `setlist_songs` starts empty: each show's setlist grows as clips are tagged.
 4. **Authentication → Sign In / Providers → Email**: turn **Confirm email** off, so a new account can sign in straight away. If you leave it on, set **Authentication → URL Configuration → Site URL** to `http://localhost:8000`, so the confirmation link comes back to the app.
 
-**4. Secrets**
+### 4. Secrets
 ```
 cp .env.example .env
 ```
@@ -59,7 +59,7 @@ node scripts/write-config.mjs
 ```
 It should print `Wrote src/config.js`; if a value is the wrong kind, it says which and what to use instead. `src/config.js` is what the browser reads. `.env` and `src/config.js` are both gitignored, so check `git status` never lists them.
 
-**5. Start it**
+### 5. Start it
 ```
 python3 scripts/serve.py
 ```
@@ -67,7 +67,7 @@ On Windows: `python scripts/serve.py` (or `py scripts/serve.py`).
 
 Open **http://localhost:8000**. Leave that terminal open while you use the app; Ctrl+C stops it. If port 8000 is already in use, add another port number, for example `python3 scripts/serve.py 8001`, and open http://localhost:8001 instead. (This is Python's built-in file server, set to stop the browser from showing old copies of pages after a change.)
 
-**6. Try it**
+### 6. Try it
 - **Grading (my project):** you'll see my real shows and clips. After step 1 below, open a show from the **Shows** tab, then any song, to watch every angle uploaded to it.
 - **Your own project:** the three shows come from step 3; songs and clips start empty, and you add them by uploading.
 1. On the sign-in page choose **Create an account**: any email and a password of at least 6 characters. Confirm email is off on my project, so no real inbox is needed and you're signed in straight away (on your own project, see step 3.4). That's your test account.
@@ -75,14 +75,14 @@ Open **http://localhost:8000**. Leave that terminal open while you use the app; 
 3. Press **Watch it**: your clip plays on that song's page.
 4. To see several angles: sign out (Profile tab), create a second account, and upload another clip to the same song. Both angles now show on that song, for either account. Open the show from the **Shows** tab to see its setlist.
 
-**If something's wrong**
+### If something's wrong
 - *"PostSet can't reach its database"*: you skipped step 4 (`node scripts/write-config.mjs`).
 - *A screen looks like an old version*: reload with Cmd+Shift+R (Ctrl+Shift+R on Windows).
 - *"No shows yet"*: you skipped step 3, or ran it in a different Supabase project from the one in `.env`.
 - *"Confirm your email first"*: turn off Confirm email (step 3.4), or open the link in the email.
 - Nothing loads after a week of not using it: Supabase pauses free projects. Open the dashboard and restore the project.
 
-**7. Run the tests**
+### 7. Run the tests
 ```
 node tests/run.mjs
 ```
