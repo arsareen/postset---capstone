@@ -22,7 +22,7 @@
   function eventLink() { return PS.link('event.html', { show: slug }); }
   function addLink() { return PS.link('add.html', { show: slug, song: songKey }); }
 
-  // ---------- no clips yet (Story 1, AC2) ----------
+  // ---------- not on the setlist (Story 1, AC2), or no clips yet ----------
   function drawEmpty() {
     var i = -1;
     setlist.forEach(function (s, n) { if (song && s.id === song.id) i = n; });

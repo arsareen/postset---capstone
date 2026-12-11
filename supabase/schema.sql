@@ -2,7 +2,8 @@
 -- Run the whole file once in a new Supabase project: SQL Editor → New query → paste → Run.
 -- Safe to run again: everything is "if not exists" or replaces itself.
 --
--- Tables: shows, setlist_songs, clips. Function: add_song. Storage bucket: clips.
+-- Tables: shows, setlist_songs, clips. Functions: song_key, add_song, and the
+-- empty-song trigger drop_song_if_empty. Storage bucket: clips.
 -- Access rule everywhere: signed in can read everything and change only their
 -- own rows; signed out gets nothing.
 
@@ -110,7 +111,7 @@ create table if not exists public.clips (
   id            uuid primary key default gen_random_uuid(),
   show_id       bigint not null references public.shows (id) on delete cascade,
   song_id       bigint not null,
-  storage_path  text not null unique,     -- clips/<uploader id>/<random>.<ext> in Storage
+  storage_path  text not null unique,     -- <uploader id>/<random>.<ext> in the clips bucket
   filename      text not null check (char_length(filename) between 1 and 200),
   uploaded_by   uuid not null references auth.users (id) default auth.uid(),
   created_at    timestamptz not null default now(),
