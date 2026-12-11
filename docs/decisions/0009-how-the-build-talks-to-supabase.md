@@ -21,6 +21,7 @@
 The final code review (Dec 10) found three more gaps of the same kind. Each needs two things to happen at almost the same moment, and fixing them properly means doing several steps in one database call:
 - **Retag:** `add_song` runs before the clip is moved. If the move then fails (say, the clip was deleted in another tab), a song `add_song` just created stays on the setlist with no clips.
 - **Two new songs at once:** `add_song` gives a new song the next position without locking the show. Two people adding different songs to one show in the same instant can get the same position, and their order on the setlist can swap between page loads.
+- **Songs added from the browser console:** `add_song` has to be open to every signed-in user, because every upload and retag calls it. So someone could call it from the console and add any title to any show's setlist, with no clip. The empty-song trigger never sees those songs, so they stay until someone removes them in the database. Closing this means the same one-call upload as above. (Shows had the same kind of gap, and decision 0005 closed it on Dec 10 because the app never writes shows.)
 - **A song emptied mid-upload:** `add_song` can return a song that someone else empties, and the trigger removes, before the new clip row is saved. The upload then fails with a foreign-key error and its files are removed, so the user has to upload again.
 
 **What would change my mind.** A server, where one request could create the song and the clip together or not at all. That is out of scope this semester (0001).

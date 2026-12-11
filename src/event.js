@@ -1,6 +1,7 @@
 // Show: one night's setlist in order (Story 7), how much of it was filmed,
 // and each song's angles. A song leaves with its last clip (decision 0007),
-// so only a song with no creator could sit here with 0 clips.
+// so a song with 0 clips here is rare: one with no creator, or one of the
+// gaps in decision 0009. It still gets a row, with a way to add the first clip.
 
 (function () {
   var store = window.ClipsStore;

@@ -7,7 +7,7 @@
 **Context.** CP-M3 said the app needs a way to create a show, since nothing can be uploaded without one, and that a show's creator could reorder its setlist. The demo uses my own three real shows: ANOTR at Pacha Ibiza, ANOTR at Pacha NYC, and Luke Dean & Max Dean at Brooklyn Storehouse.
 
 **Decision.**
-- The three shows are added by `supabase/schema.sql`, which is safe to run again. There's no create-a-show screen. The access rules still allow a signed-in user to create a show, so a screen can be added later without changing the database.
+- The three shows are added by `supabase/schema.sql`, which is safe to run again. There's no create-a-show screen. The access rules still allow a signed-in user to create a show, so a screen can be added later without changing the database. *(Changed Dec 10: shows are read-only now. See below.)*
 - There's no reorder screen. A setlist's order is the order songs were first tagged (decision 0002, Story 7).
 - Sample shows from the prototype were removed, so only real shows are in the app.
 
