@@ -2,7 +2,7 @@
 
 **Run the tests:** `node tests/run.mjs` (Node 22+ and Google Chrome; no `.env` or Supabase needed). See the README.
 
-**How they work.** Each test opens the real screens in `src/` in headless Chrome, with a fake Supabase (`tests/fake-supabase.js`) holding made-up shows, songs and clips. The fake copies the rules in `supabase/schema.sql` that the screens depend on. The tests were written from the acceptance criteria in `docs/02-prd.md`, not from the code. The MVP tests passed against the app as it was, with no app code changed for them. Later tests that found a bug went in the same commit as the fix: the profile tests on Dec 10 failed on "1 Shows" first (93171e1).
+**How they work.** Each test opens the real screens in `src/` in headless Chrome, with a fake Supabase (`tests/fake-supabase.js`) holding made-up shows, songs and clips. The fake copies the rules in `supabase/schema.sql` that the screens depend on. The tests were written from the acceptance criteria in `docs/02-prd.md`, not from the code. The first MVP tests (Nov 29) passed against the app as it was, with no app code changed for them. Later tests that found a bug went in the same commit as the fix: the profile tests failed on "1 Shows" first (93171e1), and Story 1's reworded AC2 test found the song page throwing errors after a delete (9094f34), both on Dec 10.
 
 **MVP slice:** Stories 1, 6, 7 and 11 (`docs/backlog.md`, "MVP Slice"): upload a clip, tag it to a song, and anyone can browse the setlist and watch every angle. Story 11 (upload and tag) and Story 7's third criterion were added to the backlog on Nov 29.
 
