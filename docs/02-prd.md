@@ -108,7 +108,7 @@ As a viewer, I want to search for a specific song or event, so I can jump straig
 - Given nothing matches what I typed, when the results load, then I see a clear "nothing matches" message rather than a blank screen.
 
 **Story 10. A simple profile.** *(Added to the backlog Oct 22, cut down Nov 29.)*
-As an uploader, I want a profile page, so I can see the clips I've added and the shows I filmed in one place. Built: your account, your clips newest first, and sign out. Cut for now: display name, handle, photo and bio, because sign-in moved to Supabase accounts and none of them are needed for the MVP loop.
+As an uploader, I want a profile page, so I can see the clips I've added and the shows I filmed in one place. Built: your account, how many clips, shows and songs you've filmed, your clips newest first, and sign out. *(Dec 10: a list of your shows was cut; Profile counts them, and the Shows tab already lists every show. See the backlog.)* Cut for now: display name, handle, photo and bio, because sign-in moved to Supabase accounts and none of them are needed for the MVP loop.
 
 ### Could
 
@@ -127,7 +127,7 @@ Derived from the Must stories. Written so a builder can act on them without gues
 
 *Changed Nov 29: tagging was free text. Free text gave Story 7 no setlist order and split one song across several pages when people typed it differently (decision 0002). The ID tag and empty-song removal came from my own clips at real shows (decision 0007).*
 - The system must display all clips tagged to a song together on that song's page.
-- The system must show a clear empty state on a song page that has no clips yet.
+- The system must show a clear message, with a way back to the setlist, when an old link opens a song that has left the setlist. *(Reworded Dec 10 with Story 1's second criterion: since Nov 29 a song with no clips leaves the setlist, so a song page with no clips can only be reached by an old link.)*
 - The system must let a logged in user browse an event and see its songs.
 - The system must let a viewer open and play any clip on a song page, including songs the viewer did not upload.
 - The system must require login for uploading, browsing and watching. Signed out, every screen sends you to sign in. *(Changed Nov 29: shared-clip viewing without an account was cut. See decision 0003.)*
@@ -154,4 +154,4 @@ On the record as intended, but out of this semester's build:
 
 *This PRD is a living spec. It will be revised as the build progresses, and those revisions are part of the capstone evidence.*
 
-**Revisions.** Oct 22: CP-M3 found tagging needed a setlist (decision 0002). Nov 29: brought in line with what was built and with `docs/backlog.md`. That covers song tagging and the ID tag, no share links, Story 11 and Story 7's third criterion, the 50 MB limit, Story 9's third criterion, Story 10, and Story 5 replaced. Each change has its reason next to it and in `docs/decisions/` 0002 to 0007.
+**Revisions.** Oct 22: CP-M3 found tagging needed a setlist (decision 0002). Nov 29: brought in line with what was built and with `docs/backlog.md`. That covers song tagging and the ID tag, no share links, Story 11 and Story 7's third criterion, the 50 MB limit, Story 9's third criterion, Story 10, and Story 5 replaced. Each change has its reason next to it and in `docs/decisions/` 0002 to 0007. Dec 10: Story 1's second criterion reworded, Story 10's list of shows cut, and the song-name risk corrected (a title typed with its artist still makes a second song page), each with its reason in `docs/backlog.md` and decision 0002.
