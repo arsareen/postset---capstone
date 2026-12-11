@@ -71,7 +71,10 @@ Open **http://localhost:8000**. Leave that terminal open while you use the app; 
 - **Grading (my project):** you'll see my real shows and clips. After step 1 below, open a show from the **Shows** tab, then any song, to watch every angle uploaded to it.
 - **Your own project:** the three shows come from step 3; songs and clips start empty, and you add them by uploading.
 1. On the sign-in page choose **Create an account**: any email and a password of at least 6 characters. Confirm email is off on my project, so no real inbox is needed and you're signed in straight away (on your own project, see step 3.4). That's your test account.
-2. Tap **+** in the tab bar → **From your camera roll** → pick a video under 50 MB. No video handy? Use the 2-second sample in this repo, `tests/fixtures/clip.mp4`. Pick the show, then **Next: tag it**. Pick a song, type a new one (try "Pump up the jam"), or choose **Don't know it yet**, and press **Upload clip**.
+2. Tap **+** in the tab bar → **From your camera roll** → pick a video under 50 MB. No video handy? Use the 2-second sample in this repo, `tests/fixtures/clip.mp4`. Pick the show, then **Next: tag it**. Then do one of these, and press **Upload clip**:
+   - tap a song already on the setlist;
+   - or type a new song's name (anything not on the list, like "Grader test song") and tap **Use it** next to it. Typing alone doesn't pick it;
+   - or tap **Don't know it yet**.
 3. Press **Watch it**: your clip plays on that song's page.
 4. To see several angles: sign out (Profile tab), create a second account, and upload another clip to the same song. Both angles now show on that song, for either account. Open the show from the **Shows** tab to see its setlist.
 
@@ -94,7 +97,7 @@ There's nothing more to install, and you don't need `.env` or a Supabase project
 - The tests look for Chrome in its usual place on a Mac, Windows or Linux. If they say Chrome wasn't found, give its path: `CHROME="/path/to/chrome" node tests/run.mjs` (PowerShell: `$env:CHROME="C:\path\to\chrome.exe"; node tests/run.mjs`).
 - A failing test saves a screenshot to `tests/screenshots/`.
 
-Tests live in `tests/*.test.mjs`, one file per story plus the full upload loop. `docs/test-plan.md` lists each acceptance criterion beside the test that covers it, and what the tests don't cover.
+Tests live in `tests/*.test.mjs`: one file each for Stories 1, 6 and 7, the full upload loop (Story 11 and the access rules), accounts with retag and search (Story 9), Profile (Story 10), and a smoke test. `docs/test-plan.md` lists each acceptance criterion beside the test that covers it, and what the tests don't cover.
 
 ## What's in here
 
